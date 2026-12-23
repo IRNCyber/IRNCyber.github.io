@@ -47,7 +47,7 @@ export function ProfileCard() {
             >
               <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#141922]">
                 <Image
-                  src="/assets/dp203.png"
+                  src="/dp.jpg"
                   alt="Rohan Naagar"
                   fill
                   className="object-cover object-center"
