@@ -32,7 +32,7 @@ export function TimelineSection() {
           <div className="p-5 rounded-2xl bg-[#0e1218] border border-white/[0.08] hover:border-[var(--primary)]/40 transition-all duration-300">
             <div className="flex items-start gap-3 mb-3">
               <a href="https://www.linkedin.com/company/38169012/" target="_blank" rel="noopener noreferrer" className="flex-shrink-0" aria-label="BharatCares on LinkedIn">
-                <div role="img" aria-label="BharatCares" className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--primary)]/20 bg-[var(--primary)]/10 text-sm font-bold tracking-tight text-[var(--primary)]">BC</div>
+                <img src="/assets/bharatcaresorg_logo.jpg" alt="BharatCares logo" className="h-12 w-12 rounded-xl border border-white/[0.08] bg-white object-contain p-1" />
               </a>
               <div className="min-w-0 flex-1">
                 <span className="inline-block px-2 py-0.5 rounded text-[10px] font-mono bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30 mb-1.5">
