@@ -30,6 +30,28 @@ export function TimelineSection() {
           </h3>
 
           <div className="p-5 rounded-2xl bg-[#0e1218] border border-white/[0.08] hover:border-[var(--primary)]/40 transition-all duration-300">
+            <div className="flex items-start gap-3 mb-3">
+              <a href="https://www.linkedin.com/company/38169012/" target="_blank" rel="noopener noreferrer" className="flex-shrink-0" aria-label="BharatCares on LinkedIn">
+                <img src="https://media.licdn.com/dms/image/v2/D4D0BAQFSRpPnBkaFTw/company-logo_100_100/company-logo_100_100/0/1701426592302/bharatcaresorg_logo?e=1799884800&v=beta&t=_kF_5i2bc5Cwxcj7ySNvYTyn9OaZmF2AP7G9bOHgBag" alt="BharatCares logo" className="w-12 h-12 rounded-xl object-contain bg-white p-1" />
+              </a>
+              <div className="min-w-0 flex-1">
+                <span className="inline-block px-2 py-0.5 rounded text-[10px] font-mono bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30 mb-1.5">
+                  Internship
+                </span>
+                <h4 className="text-base font-bold text-white tracking-tight">
+                  AI Data Science &amp; Predictive Analytics Intern
+                </h4>
+                <a href="https://www.linkedin.com/company/38169012/" target="_blank" rel="noopener noreferrer" className="text-xs text-zinc-400 hover:text-[var(--primary)] transition-colors">
+                  BharatCares® · Internship <ArrowUpRight className="inline w-3 h-3" />
+                </a>
+              </div>
+            </div>
+            <div className="flex items-center gap-1 text-xs font-mono text-zinc-400">
+              <Calendar className="w-3 h-3 text-[var(--primary)]" /> Dec 2026 · 1 month
+            </div>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-[#0e1218] border border-white/[0.08] hover:border-[var(--primary)]/40 transition-all duration-300">
             <div className="flex items-start justify-between gap-2 mb-2">
               <div>
                 <span className="inline-block px-2 py-0.5 rounded text-[10px] font-mono bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30 mb-1.5">
