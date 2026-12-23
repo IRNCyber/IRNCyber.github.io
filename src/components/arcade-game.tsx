@@ -34,7 +34,8 @@ export function ArcadeGame() {
   const [reactionTime, setReactionTime] = useState<number | null>(null);
   const [target, setTarget] = useState(() => Math.floor(Math.random() * 100) + 1);
   const [guess, setGuess] = useState("");
-  const [guesses, setGuesses] = useState<number[]>([]);\n  const [lastGuess, setLastGuess] = useState<number | null>(null);
+  const [guesses, setGuesses] = useState<number[]>([]);
+  const [lastGuess, setLastGuess] = useState<number | null>(null);
   const [board, setBoard] = useState<( "X" | "O" | null)[]>(Array(9).fill(null));
   const [turn, setTurn] = useState<"X" | "O">("X");
   const [tttStatus, setTttStatus] = useState<"playing" | "won" | "draw">("playing");
