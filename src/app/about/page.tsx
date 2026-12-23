@@ -29,7 +29,7 @@ export default function AboutPage() {
           </div>
           <div className="relative mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-white/[0.1] bg-[#101720] p-5">
             <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[var(--primary)]/10 blur-3xl" />
-            <img src="/dp.jpg" alt="Rohan Naagar" className="relative mx-auto aspect-square w-56 sm:w-64 rounded-2xl border border-white/[0.1] object-cover" />
+            <img src="/assets/dp203.png" alt="Rohan Naagar" className="relative mx-auto aspect-square w-56 sm:w-64 rounded-2xl border border-white/[0.1] object-cover" />
             <h2 className="mt-5 text-center text-2xl font-semibold text-white">{DATA.name}</h2>
             <p className="mt-1 text-center text-xs text-zinc-400">Software developer · Cybersecurity student</p>
             <div className="mt-5 grid grid-cols-2 gap-2 text-center">
