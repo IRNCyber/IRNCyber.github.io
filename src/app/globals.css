@@ -109,6 +109,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @keyframes page-loading { from { transform:translateX(-100%); } to { transform:translateX(240%); } }
 @keyframes loader-orbit { to { transform:rotate(360deg) scale(1.04); } }
 @keyframes loader-breathe { to { transform:translateY(-3px); box-shadow:0 0 72px color-mix(in srgb,var(--primary) 28%,transparent); } }
+
+/* Shared page frame inspired by the homepage bento reference. */
+body { background:linear-gradient(145deg,color-mix(in srgb,var(--background) 84%,var(--primary) 5%),var(--background) 72%); }
+.site-shell { width:calc(100% - 28px); max-width:1320px; margin:22px auto 80px; padding:0 clamp(16px,3vw,42px); border:1px solid var(--border); border-radius:20px; background:color-mix(in srgb,var(--card) 88%,transparent); box-shadow:0 14px 38px rgba(20,45,70,.07); }
+.site-shell > main { padding-bottom:28px; }
+.site-shell .content-section { padding-top:clamp(30px,5vw,64px); padding-bottom:clamp(30px,5vw,64px); }
+.site-shell .section-heading { margin-bottom:28px; }
+.site-shell .project-card,.site-shell article { border-radius:16px; }
+.site-shell .site-header { border-bottom-color:var(--border); }
+@media (max-width:640px) { .site-shell { width:calc(100% - 16px); margin:8px auto 72px; padding-inline:14px; border-radius:16px; } }
 @media (prefers-reduced-motion:reduce) { .page-loader,.page-loader::before,.page-loader::after,.loader-emblem,.page-loader-track i { transition:none; animation:none; } }
 body { padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
 .wordmark { display:flex; align-items:center; gap:9px; font-weight:700; font-size:14px; letter-spacing:-.03em; }

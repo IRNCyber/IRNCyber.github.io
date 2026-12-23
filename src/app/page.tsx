@@ -25,7 +25,7 @@ export default function Page() {
       <ScrollProgress />
       <AmbientBackground />
 
-      <div id="top" className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+      <div id="top" className="site-shell relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         <SiteHeader />
 
         <main className="py-6">
