@@ -7,7 +7,8 @@ import { Grip } from "lucide-react";
 const links = [
   { href: "/", label: "Home" }, { href: "/about/", label: "About" },
   { href: "/projects/", label: "Projects" }, { href: "/games/", label: "Arcade" },
-  { href: "/blog/", label: "Blog" }, { href: "/contact/", label: "Contact" },
+  { href: "/services/", label: "Services" }, { href: "/certifications/", label: "Credentials" },
+  { href: "/security-lab/", label: "Lab" }, { href: "/blog/", label: "Blog" }, { href: "/contact/", label: "Contact" },
 ];
 
 export function BottomMenu() {
