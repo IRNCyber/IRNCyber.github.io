@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowUpRight, FolderGit2 } from "lucide-react";
+import { FolderGit2 } from "lucide-react";
 import { projects } from "@/data/projects";
 import { BentoDashboard } from "@/components/bento/bento-dashboard";
 import { SvsuTeamsSection } from "@/components/sections/svsu-teams-section";
@@ -8,15 +8,9 @@ import { CertificationsSection } from "@/components/sections/certifications-sect
 import { TimelineSection } from "@/components/sections/timeline-section";
 import { GitHubSection } from "@/components/sections/github-section";
 import { ContactSection } from "@/components/sections/contact-section";
-import { ThemeCustomizer } from "@/components/theme-customizer";
-import { WebIcon } from "@/components/web-icon";
-import {
-  AmbientBackground,
-  CommandPalette,
-  FlashCards,
-  ProjectExplorer,
-  ScrollProgress,
-} from "@/components/portfolio-interactions";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { AmbientBackground, FlashCards, ProjectExplorer, ScrollProgress } from "@/components/portfolio-interactions";
 
 export const metadata: Metadata = {
   title: "Rohan Naagar | Cybersecurity Student & Web Developer",
@@ -32,66 +26,7 @@ export default function Page() {
       <AmbientBackground />
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-        {/* Navigation Header */}
-        <header className="flex h-20 items-center justify-between border-b border-white/[0.08] gap-4">
-          <Link href="/" className="flex items-center gap-2.5 font-bold text-sm tracking-tight text-white group" aria-label="IRNCyber home">
-            <WebIcon className="w-7 h-7 group-hover:scale-105 transition-transform" />
-            <span className="font-sans font-bold text-base">
-              IRNCyber<span className="text-[var(--primary)]">.</span>
-            </span>
-          </Link>
-
-          <nav className="hidden lg:flex items-center gap-6 text-xs font-medium text-zinc-400" aria-label="Main navigation">
-            <a href="#bento-dashboard" className="hover:text-[var(--primary)] transition-colors">
-              Dashboard
-            </a>
-            <a href="#projects" className="hover:text-[var(--primary)] transition-colors">
-              Projects
-            </a>
-            <a href="#svsu-teams" className="hover:text-[var(--primary)] transition-colors font-semibold text-zinc-300">
-              SVSU Teams
-            </a>
-            <a href="#certifications" className="hover:text-[var(--primary)] transition-colors">
-              Certifications
-            </a>
-            <a href="#experience" className="hover:text-[var(--primary)] transition-colors">
-              Experience
-            </a>
-            <a
-              href="https://irncyber.blogspot.com/"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-[var(--primary)] transition-colors"
-            >
-              IRNCyber Blog
-            </a>
-            <a
-              href="https://irndev.blogspot.com/"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-[var(--primary)] transition-colors"
-            >
-              IRNDev Blog
-            </a>
-            <a href="#contact" className="hover:text-[var(--primary)] transition-colors">
-              Contact
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <CommandPalette />
-            <ThemeCustomizer />
-            <a
-              href="/Resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#141922] border border-white/[0.08] hover:border-[var(--primary)] text-xs font-semibold text-zinc-200 hover:text-white transition-all"
-            >
-              <span>Resume</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[var(--primary)]" />
-            </a>
-          </div>
-        </header>
+        <SiteHeader />
 
         <main className="py-6">
           {/* Bento Dashboard Container (matching reference screenshot) */}
@@ -146,7 +81,9 @@ export default function Page() {
           </div>
         </main>
 
-        <footer className="flex flex-col sm:flex-row items-center justify-between gap-4 py-8 border-t border-white/[0.08] text-xs text-zinc-500">
+        <SiteFooter />
+        {/* Legacy footer replaced by shared site footer. */}
+        <footer className="hidden">
           <div className="flex items-center gap-2">
             <img src="/irncyber-mark.svg" alt="" aria-hidden="true" className="w-5 h-5 object-contain" />
             <span className="font-semibold text-zinc-300">
