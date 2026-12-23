@@ -79,7 +79,7 @@ const collegeLogoUrl = new URL(
     import.meta.url
 ).toString();
 const schoolLogoUrl = new URL(
-  "../../assets/tbcs.jpg",
+  "../../assets/tbcs.png",
   import.meta.url
 ).toString();
 
