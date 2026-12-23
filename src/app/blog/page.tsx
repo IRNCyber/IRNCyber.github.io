@@ -21,6 +21,22 @@ export const metadata: Metadata = {
 
 const platforms = [
   {
+    name: "IRN Cyber Blog",
+    description: "Cybersecurity, digital safety, security research and technical perspectives.",
+    href: "https://irncyber.blogspot.com/",
+    label: "Read IRN Cyber Blog",
+    mark: "IRN",
+    tone: "border-[var(--primary)]/30 bg-[var(--primary)]/10",
+  },
+  {
+    name: "IRN Dev Blog",
+    description: "Software development, programming, projects and developer-focused notes.",
+    href: "https://irndev.blogspot.com/",
+    label: "Read IRN Dev Blog",
+    mark: "DEV",
+    tone: "border-sky-400/30 bg-sky-500/10",
+  },
+  {
     name: "Dev.to",
     description: "Follow my technical articles, developer notes and learning journey on DEV Community.",
     href: "https://dev.to/IRNCyber",
@@ -96,8 +112,7 @@ export default function BlogPage() {
               <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] px-6 py-10 text-center">
                 <BookOpen className="mx-auto h-8 w-8 text-[var(--primary)]" />
                 <h3 className="mt-3 text-lg font-semibold text-[var(--foreground)]">More articles are on the way.</h3>
-                <p className="mt-2 text-sm text-[var(--muted-foreground)]">In the meantime, follow my writing on DEV Community.</p>
-                <a href="https://dev.to/IRNCyber" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--primary)]">Visit Dev.to <ArrowUpRight className="h-4 w-4" /></a>
+                <p className="mt-2 text-sm text-[var(--muted-foreground)]">In the meantime, explore my external blogs and developer articles above.</p>
               </div>
             )}
           </section>
