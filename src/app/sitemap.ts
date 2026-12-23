@@ -3,7 +3,7 @@ import { allPosts } from "content-collections";
 
 export const dynamic = "force-static";
 
-const origin = "https://irncyber.github.io";
+const origin = "https://rohannaagar.me";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
