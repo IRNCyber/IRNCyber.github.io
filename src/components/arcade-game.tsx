@@ -13,6 +13,32 @@ const games = [
   { id: "tictactoe" as const, name: "Neon Tic-Tac-Toe", genre: "Strategy", description: "Challenge the computer in a classic strategy duel.", icon: Grid3X3, color: "from-emerald-500/25 to-teal-600/10", accent: "text-emerald-300", border: "hover:border-emerald-400/50", number: "04" },
 ];
 
+function ExtraGames() {
+  const [game, setGame] = useState<string | null>(null);
+  const [guess, setGuess] = useState("");
+  const [secret, setSecret] = useState(() => String(Math.floor(1000 + Math.random() * 9000)));
+  const [message, setMessage] = useState("");
+  const [path, setPath] = useState<number[]>([]);
+  const [word, setWord] = useState("");
+  const [tiles, setTiles] = useState([1,2,3,4,5,6,7,8,0]);
+  const [typed, setTyped] = useState("");
+  const extras = ["Code Breaker", "Packet Path", "Tech Wordle", "Tower Defense", "Typing Sprint", "Sliding Puzzle"];
+  const prompts = ["const secure = true;", "git status --short", "npm run build", "function defend() {}"];
+  const codeTry = () => { if (guess.length !== 4) return; const exact = [...guess].filter((c,i)=>secret[i]===c).length; setMessage(guess===secret?"Access granted! Code cracked.":`${exact} digits are in the correct position. Try again.`); setGuess(""); };
+  const wordTry = () => setMessage(word.toUpperCase()==="LINUX"?"Correct — LINUX!":"Not quite. Hint: a popular open-source operating system.");
+  const moveTile = (i:number) => { const empty=tiles.indexOf(0); if (![empty-1,empty+1,empty-3,empty+3].includes(i)) return; const next=[...tiles]; [next[i],next[empty]]=[next[empty],next[i]]; setTiles(next); };
+  const pickPath = (n:number) => { const next=[...path,n]; setPath(next); setMessage(next.length===4?(next.join(",")==="0,1,2,3"?"Packet delivered safely!":"Route blocked. Reset and try the top lane."):"Route through nodes 1 → 2 → 3 → 4."); };
+  if (!game) return <section className="mt-10 border-t border-[var(--border)] pt-8"><p className="eyebrow">NEW CHALLENGES</p><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{extras.map((name,i)=><button key={name} onClick={()=>{setGame(name);setMessage("");setPath([]);}} className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-left hover:border-[var(--primary)]"><span className="text-xs font-mono text-[var(--primary)]">0{i+5} / CHALLENGE</span><strong className="mt-2 block text-[var(--foreground)]">{name}</strong><span className="mt-2 block text-xs text-[var(--muted-foreground)]">Play in your browser ↗</span></button>)}</div></section>;
+  return <section className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5"><button onClick={()=>setGame(null)} className="text-sm text-[var(--primary)]">← All games</button><h3 className="mt-3 text-xl font-bold text-[var(--foreground)]">{game}</h3>
+    {game==="Code Breaker"&&<div className="mt-4 flex gap-2"><input aria-label="Four digit code" maxLength={4} value={guess} onChange={e=>setGuess(e.target.value.replace(/\D/g,""))} className="min-w-0 rounded-lg border border-[var(--border)] bg-[var(--muted)] px-3 py-2 text-[var(--foreground)]" placeholder="4 digit code"/><button onClick={codeTry} className="button button-primary">Check</button></div>}
+    {game==="Packet Path"&&<div className="mt-4 flex gap-3">{[0,1,2,3].map(n=><button key={n} onClick={()=>pickPath(n)} className="rounded-lg border border-[var(--border)] bg-[var(--muted)] px-4 py-3 text-[var(--foreground)]">Node {n+1}</button>)}<button onClick={()=>{setPath([]);setMessage("");}} className="button button-secondary">Reset</button></div>}
+    {game==="Tech Wordle"&&<div className="mt-4 flex gap-2"><input aria-label="Guess the five letter tech word" maxLength={12} value={word} onChange={e=>setWord(e.target.value)} className="min-w-0 rounded-lg border border-[var(--border)] bg-[var(--muted)] px-3 py-2 text-[var(--foreground)]" placeholder="Your guess"/><button onClick={wordTry} className="button button-primary">Guess</button></div>}
+    {game==="Tower Defense"&&<div className="mt-4"><p className="text-sm text-[var(--muted-foreground)]">Stop the bot before it reaches the server. Choose a defense:</p><div className="mt-3 flex gap-2">{["Firewall","Rate limit","Isolate host"].map(v=><button key={v} onClick={()=>setMessage(v==="Firewall"?"Bot blocked at the network edge — defense successful!":"The bot got through. Try the firewall.")} className="button button-secondary">{v}</button>)}</div></div>}
+    {game==="Typing Sprint"&&<div className="mt-4"><p className="font-mono text-sm text-[var(--primary)]">{prompts[0]}</p><input aria-label="Type the displayed code" value={typed} onChange={e=>{setTyped(e.target.value);if(e.target.value===prompts[0])setMessage("Perfect run — command typed accurately!");}} className="mt-3 w-full rounded-lg border border-[var(--border)] bg-[var(--muted)] px-3 py-2 font-mono text-[var(--foreground)]" placeholder="Type the line above"/></div>}
+    {game==="Sliding Puzzle"&&<div className="mt-4 grid w-48 grid-cols-3 gap-1">{tiles.map((v,i)=><button key={i} onClick={()=>moveTile(i)} className="aspect-square rounded border border-[var(--border)] bg-[var(--muted)] text-lg text-[var(--foreground)]">{v||"·"}</button>)}</div>}
+    {message&&<p role="status" className="mt-4 text-sm text-[var(--primary)]">{message}</p>}</section>;
+}
+
 function shuffle<T,>(items: T[]): T[] {
   const next = [...items];
   for (let i = next.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [next[i], next[j]] = [next[j], next[i]]; }
@@ -109,6 +135,7 @@ export function ArcadeGame() {
           <span className={`mt-5 inline-flex items-center gap-2 text-xs font-semibold ${game.accent}`}>Play game <span aria-hidden="true">↗</span></span>
         </button>; })}
       </div>
+      <ExtraGames />
       <p className="text-center text-[11px] text-[var(--muted-foreground)]">No account. No downloads. Your next high score is one click away.</p>
     </section>
   );
