@@ -95,6 +95,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .bottom-menu-ribbon::-webkit-scrollbar { display:none; }
 .bottom-menu-link { flex:none; padding:9px 13px; border-radius:10px; color:var(--muted-foreground); font-size:12px; font-weight:600; transition:color .18s,background-color .18s; }
 .bottom-menu-link:hover,.bottom-menu-link[aria-current="page"] { color:var(--primary); background:color-mix(in srgb,var(--primary) 9%,transparent); }
+.page-loader { position:fixed; inset:0; z-index:100; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; background:var(--background); opacity:0; visibility:hidden; transition:opacity .25s ease,visibility .25s; }
+.page-loader.is-visible { opacity:1; visibility:visible; }
+.page-loader-mark { color:var(--foreground); font-size:24px; font-weight:700; letter-spacing:-.06em; }.page-loader-mark span { color:var(--primary); }
+.page-loader-track { width:120px; height:2px; overflow:hidden; background:var(--border); }.page-loader-track i { display:block; width:45%; height:100%; background:var(--primary); animation:page-loading .7s ease-in-out infinite alternate; }
+@keyframes page-loading { from { transform:translateX(-100%); } to { transform:translateX(225%); } }
+@media (prefers-reduced-motion:reduce) { .page-loader,.page-loader-track i { transition:none; animation:none; } }
 body { padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
 .wordmark { display:flex; align-items:center; gap:9px; font-weight:700; font-size:14px; letter-spacing:-.03em; }
 .wordmark-mark { display:grid; place-items:center; width:26px; height:26px; border:1px solid color-mix(in srgb,var(--primary) 60%,var(--border)); border-radius:7px; color:var(--primary); font:600 12px/1 var(--font-mono),monospace; }

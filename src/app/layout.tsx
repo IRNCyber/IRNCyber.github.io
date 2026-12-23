@@ -1,6 +1,7 @@
 import { ThemeProvider } from "@/components/theme-provider";
 import { ColorThemeProvider } from "@/context/color-theme-context";
 import { DATA } from "@/data/resume";
+import { PageLoader } from "@/components/page-loader";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -60,6 +61,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-background font-sans antialiased relative">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} storageKey="irncyber-theme">
           <ColorThemeProvider>
+            <PageLoader />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",

@@ -39,6 +39,10 @@ const studyCards = [
   { front: "What is phishing?", back: "A deceptive message or site designed to persuade someone to reveal information or take an unsafe action." },
   { front: "What is a cryptographic hash?", back: "A one-way function that maps data to a fixed-size digest; small input changes should produce a different digest." },
   { front: "What is SQL injection?", back: "An input-handling flaw that lets attacker-controlled data alter a database query. Parameterized queries are a key defense." },
+  { front: "What is a component in React?", back: "A reusable unit of UI, usually a function that returns elements based on its props and state." },
+  { front: "What does TypeScript add to JavaScript?", back: "Static type checking and language features that help catch mistakes while writing and maintaining code." },
+  { front: "What is a REST API?", back: "A web API organized around resources and standard HTTP methods such as GET, POST, PUT, and DELETE." },
+  { front: "What is version control?", back: "A way to record and manage changes to files over time, supporting collaboration and history review. Git is a common version control system." },
 ];
 
 export function AmbientBackground() {
@@ -86,7 +90,7 @@ export function FlashCards() {
     setFlipped(false);
   }
   return <section className="content-section section-wrap" id="flash-cards">
-    <div className="section-heading"><div><span className="eyebrow">QUICK STUDY / 08 CARDS</span><h2>Cybersecurity flash cards.</h2></div><p>Test yourself with short security fundamentals. Select a card to reveal the answer.</p></div>
+    <div className="section-heading"><div><span className="eyebrow">QUICK STUDY / {String(studyCards.length).padStart(2, "0")} CARDS</span><h2>Cybersecurity &amp; developer flash cards.</h2></div><p>Review security fundamentals and software development concepts. Select a card to reveal the answer.</p></div>
     <div className="flash-card-area">
       <button type="button" className={`flash-card${flipped ? " is-flipped" : ""}`} onClick={() => setFlipped((value) => !value)} aria-label={`${flipped ? "Answer" : "Question"}: ${flipped ? card.back : card.front}. Click to ${flipped ? "show question" : "reveal answer"}`}>
         <span className="eyebrow">{flipped ? "ANSWER" : "QUESTION"}</span><span className="flash-card-text">{flipped ? card.back : card.front}</span><span className="flash-card-hint">Click to {flipped ? "see question" : "reveal answer"}</span>
