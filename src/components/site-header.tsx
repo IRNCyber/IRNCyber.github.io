@@ -2,15 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { WebIcon } from "@/components/web-icon";
 import { ThemeCustomizer } from "@/components/theme-customizer";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/about/", label: "About" },
-  { href: "/projects/", label: "Projects" },
-  { href: "/games/", label: "Arcade" },
-  { href: "/blog/", label: "Blog" },
-  { href: "/contact/", label: "Contact" },
-];
+import { BottomMenu } from "@/components/bottom-menu";
 
 export function SiteHeader() {
   return (
@@ -27,15 +19,7 @@ export function SiteHeader() {
           </Link>
         </div>
       </div>
-      <nav className="bottom-menu" aria-label="Main navigation">
-        <div className="bottom-menu-ribbon">
-        {links.map((link) => (
-          <Link key={link.href} href={link.href} className="bottom-menu-link">
-            {link.label}
-          </Link>
-        ))}
-        </div>
-      </nav>
+      <BottomMenu />
     </header>
   );
 }
