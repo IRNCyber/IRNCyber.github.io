@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">IRNCyber homepage journey</title>
+  <desc id="desc">Isometric 3D flow chart from the homepage introduction through featured projects, terminal, credentials, and contact.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#101923"/><stop offset="1" stop-color="#070b10"/></linearGradient>
+    <linearGradient id="top" x2="1" y2="1"><stop stop-color="#1c2b37"/><stop offset="1" stop-color="#111c27"/></linearGradient>
+    <linearGradient id="face" x2="0" y2="1"><stop stop-color="#14222d"/><stop offset="1" stop-color="#0b1219"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1 1 10 6 1 11" fill="none" stroke="#19d3b5" stroke-width="2"/></marker>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <path d="M0 780 800 320 1600 780 800 1000Z" fill="#0b131b" stroke="#19303b"/>
+  <g fill="none" stroke="#17313c" opacity=".45"><path d="m0 840 800-460 800 460M0 900l800-460 800 460M200 1000l600-345 600 345M400 1000l400-230 400 230"/><path d="M400 550v300m200-415v415m200-530v530m200-415v415m200-300v300"/></g>
+  <text x="800" y="80" fill="#e9eef2" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700">A VISITOR’S PATH THROUGH IRNCYBER</text>
+  <text x="800" y="116" fill="#8ba0ac" text-anchor="middle" font-family="monospace" font-size="15" letter-spacing="4">HOMEPAGE FLOW · DISCOVER → EXPLORE → CONNECT</text>
+  <g fill="none" stroke="#19d3b5" stroke-width="4" marker-end="url(#arrow)"><path d="M800 265v58"/><path d="M800 430v64"/><path d="M800 600v57"/><path d="M800 760v50"/></g>
+  <g font-family="Arial,sans-serif">
+    <g transform="translate(490 170)"><ellipse cx="320" cy="118" rx="300" ry="34" fill="#000" opacity=".45" filter="url(#shadow)"/><path d="m20 58 300-55 300 55-300 56Z" fill="url(#top)" stroke="#19d3b5" stroke-width="2"/><path d="m20 58 300 56v32L20 90Z" fill="#0c151c" stroke="#19313b"/><path d="m620 58-300 56v32l300-56Z" fill="url(#face)" stroke="#19313b"/><text x="320" y="55" fill="#19d3b5" text-anchor="middle" font-size="13" letter-spacing="3">01 · INTRODUCTION</text><text x="320" y="83" fill="#f2f7f8" text-anchor="middle" font-size="24" font-weight="700">Cybersecurity + Web Developer</text></g>
+    <g transform="translate(490 340)"><ellipse cx="320" cy="118" rx="300" ry="34" fill="#000" opacity=".4" filter="url(#shadow)"/><path d="m20 58 300-55 300 55-300 56Z" fill="url(#top)" stroke="#19d3b5" stroke-width="2"/><path d="m20 58 300 56v32L20 90Z" fill="#0c151c" stroke="#19313b"/><path d="m620 58-300 56v32l300-56Z" fill="url(#face)" stroke="#19313b"/><text x="320" y="55" fill="#19d3b5" text-anchor="middle" font-size="13" letter-spacing="3">02 · FEATURED WORK</text><text x="320" y="83" fill="#f2f7f8" text-anchor="middle" font-size="23" font-weight="700">AIVD · C.A.P.E. · Port Scanner</text></g>
+    <g transform="translate(490 510)"><ellipse cx="320" cy="118" rx="300" ry="34" fill="#000" opacity=".4" filter="url(#shadow)"/><path d="m20 58 300-55 300 55-300 56Z" fill="url(#top)" stroke="#19d3b5" stroke-width="2"/><path d="m20 58 300 56v32L20 90Z" fill="#0c151c" stroke="#19313b"/><path d="m620 58-300 56v32l300-56Z" fill="url(#face)" stroke="#19313b"/><text x="320" y="55" fill="#19d3b5" text-anchor="middle" font-size="13" letter-spacing="3">03 · EXPLORE</text><text x="320" y="83" fill="#f2f7f8" text-anchor="middle" font-size="23" font-weight="700">Terminal · Skills · Experience</text></g>
+    <g transform="translate(490 670)"><ellipse cx="320" cy="118" rx="300" ry="34" fill="#000" opacity=".4" filter="url(#shadow)"/><path d="m20 58 300-55 300 55-300 56Z" fill="url(#top)" stroke="#19d3b5" stroke-width="2"/><path d="m20 58 300 56v32L20 90Z" fill="#0c151c" stroke="#19313b"/><path d="m620 58-300 56v32l300-56Z" fill="url(#face)" stroke="#19313b"/><text x="320" y="55" fill="#19d3b5" text-anchor="middle" font-size="13" letter-spacing="3">04 · TAKE ACTION</text><text x="320" y="83" fill="#f2f7f8" text-anchor="middle" font-size="23" font-weight="700">Contact · Collaborate · Connect</text></g>
+  </g>
+</svg>
