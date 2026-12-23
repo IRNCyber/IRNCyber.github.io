@@ -101,23 +101,23 @@ export function ArcadeGame() {
 
   if (!active) return (
     <section className="space-y-5">
-      <div className="flex items-center justify-between gap-3"><div><p className="text-xs font-mono uppercase tracking-[.18em] text-[var(--primary)]">SELECT YOUR CHALLENGE</p><h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">The arcade lineup</h2></div><span className="rounded-full border border-[var(--primary)]/30 bg-[var(--primary)]/10 px-3 py-1.5 text-xs text-[var(--primary)]">04 games · Free</span></div>
+      <div className="flex items-center justify-between gap-3"><div><p className="text-xs font-mono uppercase tracking-[.18em] text-[var(--primary)]">SELECT YOUR CHALLENGE</p><h2 className="mt-2 text-2xl font-bold text-[var(--foreground)] sm:text-3xl">The arcade lineup</h2></div><span className="rounded-full border border-[var(--primary)]/30 bg-[var(--primary)]/10 px-3 py-1.5 text-xs text-[var(--primary)]">04 games · Free</span></div>
       <div className="grid gap-4 sm:grid-cols-2">
-        {games.map((game) => { const Icon = game.icon; return <button key={game.id} type="button" onClick={() => setActive(game.id)} className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${game.color} p-5 text-left transition duration-300 hover:-translate-y-1 ${game.border}`}>
-          <div className="flex items-start justify-between"><span className={`grid h-12 w-12 place-items-center rounded-xl border border-white/10 bg-black/20 ${game.accent}`}><Icon className="h-6 w-6"/></span><span className="font-mono text-xs text-white/40">{game.number} / 04</span></div>
-          <p className={`mt-5 text-[10px] font-mono uppercase tracking-[.2em] ${game.accent}`}>{game.genre}</p><h3 className="mt-1 text-xl font-bold text-white">{game.name}</h3><p className="mt-2 max-w-sm text-sm leading-6 text-zinc-300">{game.description}</p>
+        {games.map((game) => { const Icon = game.icon; return <button key={game.id} type="button" onClick={() => setActive(game.id)} className={`group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-gradient-to-br ${game.color} p-5 text-left transition duration-300 hover:-translate-y-1 ${game.border}`}>
+          <div className="flex items-start justify-between"><span className={`grid h-12 w-12 place-items-center rounded-xl border border-white/10 bg-black/20 ${game.accent}`}><Icon className="h-6 w-6"/></span><span className="font-mono text-xs text-[var(--muted-foreground)]">{game.number} / 04</span></div>
+          <p className={`mt-5 text-[10px] font-mono uppercase tracking-[.2em] ${game.accent}`}>{game.genre}</p><h3 className="mt-1 text-xl font-bold text-[var(--foreground)]">{game.name}</h3><p className="mt-2 max-w-sm text-sm leading-6 text-[var(--muted-foreground)]">{game.description}</p>
           <span className={`mt-5 inline-flex items-center gap-2 text-xs font-semibold ${game.accent}`}>Play game <span aria-hidden="true">↗</span></span>
         </button>; })}
       </div>
-      <p className="text-center text-[11px] text-zinc-500">No account. No downloads. Your next high score is one click away.</p>
+      <p className="text-center text-[11px] text-[var(--muted-foreground)]">No account. No downloads. Your next high score is one click away.</p>
     </section>
   );
 
   return (
-    <section className="overflow-hidden rounded-3xl border border-white/10 bg-[#0c121b]/95 shadow-[0_30px_100px_-45px_rgba(0,0,0,.9)]">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-[var(--primary)]/15 via-violet-500/10 to-fuchsia-500/10 px-5 py-5 sm:px-7">
-        <div className="flex items-center gap-3"><button type="button" onClick={back} className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-black/20 text-white hover:border-[var(--primary)]" aria-label="Back to games"><ArrowLeft className="h-4 w-4"/></button><div><p className="text-[10px] font-mono uppercase tracking-[.18em] text-[var(--primary)]">IRNCYBER ARCADE</p><h2 className="text-xl font-bold text-white">{games.find(g=>g.id===active)?.name}</h2></div></div>
-        <span className="rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-[10px] uppercase tracking-wider text-zinc-300">Browser game · {games.find(g=>g.id===active)?.genre}</span>
+    <section className="overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-gradient-to-r from-[var(--primary)]/15 via-violet-500/10 to-fuchsia-500/10 px-5 py-5 sm:px-7">
+        <div className="flex items-center gap-3"><button type="button" onClick={back} className="grid h-9 w-9 place-items-center rounded-lg border border-[var(--border)] bg-[var(--muted)] text-[var(--foreground)] hover:border-[var(--primary)]" aria-label="Back to games"><ArrowLeft className="h-4 w-4"/></button><div><p className="text-[10px] font-mono uppercase tracking-[.18em] text-[var(--primary)]">IRNCYBER ARCADE</p><h2 className="text-xl font-bold text-[var(--foreground)]">{games.find(g=>g.id===active)?.name}</h2></div></div>
+        <span className="rounded-full border border-[var(--border)] bg-[var(--muted)] px-3 py-1.5 text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">Browser game · {games.find(g=>g.id===active)?.genre}</span>
       </div>
 
       {active === "memory" && <div className="grid gap-6 p-4 sm:grid-cols-[minmax(0,1fr)_210px] sm:p-7">
