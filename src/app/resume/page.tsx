@@ -5,7 +5,8 @@ import { DATA } from "@/data/resume";
 import { projects } from "@/data/projects";
 import { certifications } from "@/data/certifications";
 import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";`r`nimport Image from "next/image";
+import { SiteFooter } from "@/components/site-footer";
+import Image from "next/image";
 
 export const metadata: Metadata = { title: "Resume", description: "Resume of Rohan Naagar, cybersecurity student and freelance web developer.", alternates: { canonical: "/resume/" } };
 const recognitions = [
