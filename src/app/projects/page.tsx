@@ -25,8 +25,9 @@ export default function ProjectsPage() {
                 <span className="eyebrow"><FolderGit2 className="mr-1 inline h-3.5 w-3.5" /> PORTFOLIO / SELECTED WORK</span>
                 <h1>Projects &amp; live deployments.</h1>
               </div>
-              <p>Explore software, web experiences, cybersecurity initiatives and technical experiments. Browse by discipline and open the live project or source repository.</p>
+              <p>Selected software, web, AI, and cybersecurity work. Filter by discipline to find a project, then open its live site or source repository.</p>
             </div>
+            <p className="projects-page-count"><strong>{projects.length.toString().padStart(2, "0")}</strong> selected projects <span>·</span> filtered by discipline</p>
             <ProjectExplorer projects={projects} />
           </section>
           <section className="content-section section-wrap border-t border-[var(--border)]" id="collaborate">
