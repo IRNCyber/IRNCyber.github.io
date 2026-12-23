@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { FolderGit2 } from "lucide-react";
 import { projects } from "@/data/projects";
@@ -25,7 +24,7 @@ export default function Page() {
       <ScrollProgress />
       <AmbientBackground />
 
-      <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+      <div id="top" className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
         <SiteHeader />
 
         <main className="py-6">
@@ -82,22 +81,6 @@ export default function Page() {
         </main>
 
         <SiteFooter />
-        {/* Legacy footer replaced by shared site footer. */}
-        <footer className="hidden">
-          <div className="flex items-center gap-2">
-            <img src="/irncyber-mark.svg" alt="" aria-hidden="true" className="w-5 h-5 object-contain" />
-            <span className="font-semibold text-zinc-300">
-              IRNCyber<span className="text-[var(--primary)]">.</span>
-            </span>
-            <span>— Built with care in Gurugram, India.</span>
-          </div>
-          <a
-            href="#bento-dashboard"
-            className="text-zinc-400 hover:text-[var(--primary)] transition-colors"
-          >
-            Back to top ↑
-          </a>
-        </footer>
       </div>
     </>
   );
