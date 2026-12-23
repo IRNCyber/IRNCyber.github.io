@@ -86,7 +86,7 @@ const schoolLogoUrl = new URL(
 export const DATA = {
   name: "Rohan Naagar",
   initials: "RN",
-  url: "https://irncyber.github.io",
+  url: "https://rohannaagar.me",
   location: "Gurugram, Haryana, India",
   locationLink: "https://www.google.com/maps/place/Gurugram",
   description:
