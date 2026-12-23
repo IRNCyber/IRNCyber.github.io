@@ -177,10 +177,10 @@ body { padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
 .project-visual { height:145px; display:flex; flex-direction:column; overflow:hidden; border-bottom:1px solid var(--border); background:radial-gradient(ellipse at 78% 94%,color-mix(in srgb,var(--primary) 18%,transparent),transparent 48%),linear-gradient(140deg,color-mix(in srgb,var(--card) 78%,var(--primary) 8%),var(--background) 85%); }
 .window-bar { height:30px; display:flex; align-items:center; gap:5px; padding:0 10px; border-bottom:1px solid #1c272e; color:#82909a; font:9px var(--font-mono),monospace; }
 .window-bar i { width:5px; height:5px; border-radius:50%; background:#46545d; }.window-bar i:first-child { background:#d57672; }.window-bar i:nth-child(2) { background:#d4aa62; }.window-bar i:nth-child(3) { background:var(--primary); }.window-bar span { margin-left:9px; }
-.preview-content { flex:1; position:relative; display:flex; flex-direction:column; justify-content:center; padding:24px 30px; color:#dce6e8; font-size:21px; font-weight:600; letter-spacing:-.04em; }
+.preview-content { flex:1; position:relative; display:flex; flex-direction:column; justify-content:center; padding:24px 30px; color:var(--foreground); font-size:21px; font-weight:600; letter-spacing:-.04em; }
 .preview-content::after { content:""; position:absolute; right:35px; top:28px; width:76px; height:76px; border:1px solid color-mix(in srgb,var(--primary) 35%,transparent); border-radius:50%; box-shadow:0 0 45px color-mix(in srgb,var(--primary) 12%,transparent); }
 .preview-index { position:absolute; top:13px; left:14px; color:var(--primary); font:10px var(--font-mono),monospace; }
-.preview-content small { margin-top:9px; color:#81919a; font:8px var(--font-mono),monospace; letter-spacing:.1em; }
+.preview-content small { margin-top:9px; color:var(--muted-foreground); font:8px var(--font-mono),monospace; letter-spacing:.1em; }
 .project-body { padding:19px; }.project-heading { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }.project-heading h3 { margin:8px 0; color:var(--foreground); font-size:16px; font-weight:700; letter-spacing:-.03em; }.project-heading .eyebrow { font-size:8px; }
 .project-body>p { min-height:40px; color:var(--muted-foreground); font-size:11px; line-height:1.7; }
 .project-facts { display:grid; gap:9px; margin:15px 0; }.project-facts div { display:grid; grid-template-columns:55px 1fr; gap:9px; }.project-facts dt { color:#71818c; font-size:9px; }.project-facts dd { margin:0; color:#b5c0c7; font-size:10px; line-height:1.55; }
