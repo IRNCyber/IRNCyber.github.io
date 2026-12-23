@@ -10,6 +10,7 @@ import { ContactSection } from "@/components/sections/contact-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { AmbientBackground, FlashCards, ProjectExplorer, ScrollProgress } from "@/components/portfolio-interactions";
+import { SecurityTerminalCard } from "@/components/bento/security-terminal-card";
 
 export const metadata: Metadata = {
   title: "Rohan Naagar | Cybersecurity Student & Web Developer",
@@ -50,6 +51,10 @@ export default function Page() {
               </p>
             </div>
             <ProjectExplorer projects={projects} />
+          </section>
+
+          <section className="py-8 sm:py-12 border-t border-white/[0.08]" aria-label="Interactive portfolio terminal">
+            <div className="mx-auto max-w-3xl"><SecurityTerminalCard /></div>
           </section>
 
           <div className="border-t border-white/[0.08]">

@@ -8,7 +8,6 @@ import { ServicesCard } from "./services-card";
 import { StatsCard } from "./stats-card";
 import { ProfileCard } from "./profile-card";
 import { ClientsCard } from "./clients-card";
-import { SecurityTerminalCard } from "./security-terminal-card";
 import { OnlinePresenceCard } from "./online-presence-card";
 import { WorkflowCard } from "./workflow-card";
 import { CtaCard } from "./cta-card";
@@ -69,7 +68,6 @@ export function BentoDashboard() {
 
             {/* COLUMN 4: Security Lab Terminal & Cyber Flash Cards + Online Presence */}
             <motion.div variants={itemVariants} className="col-span-1 flex flex-col gap-4">
-              <SecurityTerminalCard />
               <OnlinePresenceCard />
             </motion.div>
 
@@ -92,7 +90,6 @@ export function BentoDashboard() {
               <ServicesCard />
             </div>
             <div className="flex flex-col gap-4">
-              <SecurityTerminalCard />
               <ClientsCard />
               <WorkflowCard />
               <OnlinePresenceCard />
@@ -113,7 +110,6 @@ export function BentoDashboard() {
             {/* 3. Projects */}
             <ProjectsCard />
             {/* 4. Terminal & Flash Cards */}
-            <SecurityTerminalCard />
             {/* 5. Stack */}
             <TechStackCard />
             {/* 6. Services */}

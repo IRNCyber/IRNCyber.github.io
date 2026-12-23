@@ -10,7 +10,6 @@ import {
   Clock,
   FileText,
   Mail,
-  Linkedin,
   ArrowUpRight,
   BrainCircuit,
   Smartphone,
@@ -88,14 +87,14 @@ export function ProfileCard() {
                 Rohan Naagar
               </h1>
               <p className="text-xs sm:text-sm text-zinc-400 font-sans mt-0.5">
-                I&apos;m a Cybersecurity Student
+                Cybersecurity student · Freelance web developer
               </p>
             </div>
           </div>
         </div>
 
         <div>
-          <span className="mb-1.5 block text-[10px] font-mono uppercase tracking-wider text-zinc-400">
+          <span className="mb-1.5 hidden text-[10px] font-mono uppercase tracking-wider text-zinc-400 sm:block">
             Top skills
           </span>
           <div className="flex flex-wrap gap-1.5">
@@ -135,21 +134,13 @@ export function ProfileCard() {
 
       {/* Two primary action buttons below */}
       <div className="grid grid-cols-2 gap-3 pt-4 mt-3 border-t border-white/[0.06]">
+        <a href="#projects" className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-xs sm:text-sm hover:opacity-90 transition-all duration-200 shadow-md">View selected work</a>
         <a
           href="mailto:rohannaagar666@gmail.com"
-          className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[var(--primary)] text-black font-semibold text-xs sm:text-sm hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 shadow-md"
-        >
-          <Mail className="w-4 h-4 text-black" />
-          <span>Email Me</span>
-        </a>
-        <a
-          href="https://www.linkedin.com/in/rohannaagar"
-          target="_blank"
-          rel="noopener noreferrer"
           className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#141922] border border-white/[0.08] hover:border-[var(--primary)]/50 text-white font-semibold text-xs sm:text-sm hover:bg-[#18202d] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
         >
-          <Linkedin className="w-4 h-4 text-[var(--primary)]" />
-          <span>LinkedIn</span>
+          <Mail className="w-4 h-4 text-[var(--primary)]" />
+          <span>Email me</span>
           <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
         </a>
       </div>

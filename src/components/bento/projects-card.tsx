@@ -34,7 +34,7 @@ export function ProjectsCard() {
         aria-label="Recent live projects gallery"
         className="flex gap-3 overflow-x-auto pb-8 pt-1 no-scrollbar scroll-smooth snap-x snap-mandatory cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--primary)]"
       >
-        {projects.map((project, idx) => (
+        {projects.filter((project) => project.featured).slice(0, 3).map((project, idx) => (
           <a
             key={project.title}
             href={project.live || "#projects"}

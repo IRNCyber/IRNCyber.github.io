@@ -92,7 +92,7 @@ export function TechStackCard() {
       id="stack"
       className="h-full min-h-[220px]"
     >
-      <div className="grid grid-cols-2 gap-2.5 my-auto">
+      <div className="grid grid-cols-1 gap-2.5 my-auto">
         {techStack.map((tech) => {
           const Icon = tech.icon;
           return (
@@ -104,10 +104,10 @@ export function TechStackCard() {
                 <Icon className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <span className="block text-xs font-semibold text-zinc-100 group-hover/item:text-[var(--primary)] transition-colors truncate">
+                <span className="block text-xs font-semibold text-zinc-100 group-hover/item:text-[var(--primary)] transition-colors whitespace-normal">
                   {tech.name}
                 </span>
-                <span className="block text-[10px] font-mono text-zinc-500 truncate">
+                <span className="block text-[10px] font-mono text-zinc-500 whitespace-normal">
                   {tech.category}
                 </span>
               </div>
