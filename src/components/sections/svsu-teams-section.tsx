@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { GraduationCap, ShieldCheck, Code2, ArrowUpRight, CheckCircle2, Users, ExternalLink } from "lucide-react";
 import { svsuTeams } from "@/data/svsu-teams";
 
@@ -45,8 +46,14 @@ export function SvsuTeamsSection() {
                     <Users className="w-3 h-3" />
                     <span>{team.badge}</span>
                   </span>
-                  <div className="w-8 h-8 rounded-xl bg-[#141922] border border-white/[0.08] flex items-center justify-center text-[var(--primary)]">
-                    <Icon className="w-4 h-4" />
+                  <div className="relative w-11 h-11 rounded-xl bg-white border border-white/[0.12] p-1.5 flex items-center justify-center">
+                    <Image
+                      src={isSecurity ? "/svsu.png" : "/tbcs.png"}
+                      alt={`${team.name} logo`}
+                      fill
+                      sizes="44px"
+                      className="object-contain p-1.5"
+                    />
                   </div>
                 </div>
 
