@@ -98,7 +98,7 @@ export function CertificationsSection() {
         >
           <div className="flex items-center gap-3">
             <Image
-              src="/dp.jpg"
+              src="/assets/dp.jpg"
               alt="Rohan Naagar"
               width={44}
               height={44}
