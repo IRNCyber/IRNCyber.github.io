@@ -112,7 +112,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
       {items.map((project, index) => <motion.article className="project-card" key={project.title} initial={reduceMotion ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.35, delay: index * 0.04 }}>
         <div className="project-visual" aria-label={`${project.title} project preview placeholder`}>
           <div className="window-bar"><i /><i /><i /><span>{project.category.toLowerCase()} / {project.title.toLowerCase().replaceAll(" ", "-")}</span></div>
-          <div className="preview-content"><span className="preview-index">0{projects.indexOf(project) + 1}</span><span>{project.title}</span><small>{project.stack.slice(0, 3).join(" · ")}</small></div>
+          <div className="preview-content"><span className="preview-index">0{projects.indexOf(project) + 1}</span><span>{project.title}</span><div className="preview-evidence" aria-label={`Built with ${project.stack.slice(0,3).join(", ")}`}>{project.stack.slice(0,3).map((item,i)=><span key={item}><i>{String(i+1).padStart(2,"0")}</i>{item}</span>)}</div><small>BUILD FLOW · {project.category.toUpperCase()}</small></div>
         </div>
         <div className="project-body">
           <div className="project-heading"><span className="eyebrow">{project.category}{project.featured ? " · FEATURED" : ""}</span><h3>{project.title}</h3></div>

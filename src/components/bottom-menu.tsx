@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Grip, ArrowUp } from "lucide-react";
+import { Grip, ArrowUp, Menu, X } from "lucide-react";
 
 const links = [
   { href: "/", label: "Home" }, { href: "/about/", label: "About" },
@@ -13,6 +13,7 @@ const links = [
 
 export function BottomMenu() {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [open, setOpen] = useState(false);
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
   useEffect(() => {
     try { const saved = localStorage.getItem("irncyber-menu-position"); if (saved) setOffset(JSON.parse(saved)); } catch { /* Ignore invalid saved positions. */ }
@@ -33,7 +34,8 @@ export function BottomMenu() {
   return <nav className="bottom-menu" aria-label="Main navigation" style={{ "--menu-x": `${offset.x}px`, "--menu-y": `${offset.y}px` } as React.CSSProperties}>
     <div className="bottom-menu-ribbon">
       <button className="bottom-menu-grip" type="button" aria-label="Move navigation menu" title="Drag to move menu" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}><Grip size={14} /></button>
-      {links.map((link) => <Link key={link.href} href={link.href} className="bottom-menu-link">{link.label}</Link>)}
+      <button type="button" className="bottom-menu-mobile-toggle" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X size={17}/>:<Menu size={17}/>}<span>{open?"Close":"Menu"}</span></button>
+      <div className={`bottom-menu-links${open?" is-open":""}`}>{links.map((link) => <Link key={link.href} href={link.href} onClick={()=>setOpen(false)} className="bottom-menu-link">{link.label}</Link>)}</div>
     </div>
     <a href="#top" aria-label="Back to top" title="Back to top" className="back-to-top"><ArrowUp size={17}/></a>
   </nav>;
