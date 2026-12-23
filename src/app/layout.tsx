@@ -2,6 +2,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { ColorThemeProvider } from "@/context/color-theme-context";
 import { DATA } from "@/data/resume";
 import { PageLoader } from "@/components/page-loader";
+import { PageTransition } from "@/components/page-transition";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -72,7 +73,7 @@ export default function RootLayout({
               email: `mailto:${DATA.contact.email}`,
               sameAs: ["https://github.com/IRNCyber", "https://www.linkedin.com/in/rohannaagar"],
             }).replace(/</g, "\\u003c") }} />
-            {children}
+            <PageTransition>{children}</PageTransition>
           </ColorThemeProvider>
         </ThemeProvider>
       </body>
