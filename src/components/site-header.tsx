@@ -14,7 +14,7 @@ export function SiteHeader() {
         </Link>
         <div className="flex items-center gap-3">
           <ThemeCustomizer />
-          <Link href="/Resume.pdf" target="_blank" className="hidden items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--muted)] px-3 py-2 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--primary)] sm:inline-flex">
+          <Link href="/resume/" className="hidden items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--muted)] px-3 py-2 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--primary)] sm:inline-flex">
             Resume <ArrowUpRight className="h-3.5 w-3.5 text-[var(--primary)]" />
           </Link>
         </div>

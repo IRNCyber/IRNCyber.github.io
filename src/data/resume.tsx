@@ -191,8 +191,8 @@ I value clear communication, careful implementation, and interfaces that work we
         navbar: false,
       },
       Resume: {
-        name: "Resume PDF",
-        url: "/Resume.pdf",
+        name: "Resume",
+        url: "/resume/",
         icon: Icons.globe,
         navbar: false,
       },
@@ -229,7 +229,7 @@ I value clear communication, careful implementation, and interfaces that work we
     },
     {
       school: "Torch Bearer Convent School",
-      href: "#",
+      href: "https://www.torchbearersconvent.co.in/",
       degree: "Higher Secondary, PCM",
       logoUrl: schoolLogoUrl,
       start: "May 2025",
@@ -237,7 +237,7 @@ I value clear communication, careful implementation, and interfaces that work we
     },
     {
       school: "Torch Bearer Convent School",
-      href: "#",
+      href: "https://www.torchbearersconvent.co.in/",
       degree: "Secondary (10th Pass) - 89.2%",
       logoUrl: schoolLogoUrl,
       start: "Apr 2023",

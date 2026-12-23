@@ -23,7 +23,7 @@ export default function AboutPage() {
             <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-6xl">Curious by nature.<br /><span className="text-[var(--primary)]">Builder by choice.</span></h1>
             <p className="mt-6 max-w-2xl whitespace-pre-line text-base leading-8 text-zinc-400">{DATA.summary}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="/Resume.pdf" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-[#041310] transition-transform hover:-translate-y-0.5">View résumé <ArrowUpRight className="h-4 w-4" /></a>
+              <a href="/resume/" className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-[#041310] transition-transform hover:-translate-y-0.5">View résumé <ArrowUpRight className="h-4 w-4" /></a>
               <a href="/contact/" className="rounded-xl border border-white/[0.12] px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[var(--primary)]">Get in touch</a>
             </div>
           </div>

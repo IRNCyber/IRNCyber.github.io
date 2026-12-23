@@ -25,7 +25,7 @@ const destinations = [
   ["Experience & Education", "#experience"],
   ["GitHub Activity", "#github"],
   ["Contact", "#contact"],
-  ["Resume (PDF)", "/Resume.pdf"],
+  ["Resume", "/resume/"],
   ["IRNCyber Blog", "https://irncyber.blogspot.com/"],
   ["IRNDev Blog", "https://irndev.blogspot.com/"],
 ];

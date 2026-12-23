@@ -71,8 +71,8 @@ export function ProfileCard() {
 
               {/* Resume button */}
               <a
-                href="/Resume.pdf"
-                target="_blank"
+                href="/resume/"
+                
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#141922] border border-white/[0.08] hover:border-[var(--primary)] text-zinc-300 hover:text-white text-xs font-semibold transition-all duration-200 hover:scale-105"
               >
