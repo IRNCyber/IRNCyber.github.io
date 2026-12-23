@@ -48,8 +48,8 @@ export function SvsuTeamsSection() {
                   </span>
                   <div className="relative w-11 h-11 rounded-xl bg-white border border-white/[0.12] p-1.5 flex items-center justify-center">
                     <Image
-                      src={isSecurity ? "/svsu.png" : "/tbcs.png"}
-                      alt={`${team.name} logo`}
+                      src="/svsu.png"
+                      alt="Shri Vishwakarma Skill University logo"
                       fill
                       sizes="44px"
                       className="object-contain p-1.5"
