@@ -1,42 +1,52 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Brain, Clock3, Gamepad2, RotateCcw, Sparkles, Trophy } from "lucide-react";
+import { Brain, Clock3, Gamepad2, RotateCcw, Sparkles, Trophy, Zap, Hash, Grid3X3, Timer, ArrowLeft } from "lucide-react";
 
+type GameId = "memory" | "reaction" | "number" | "tictactoe";
 type Tile = { id: number; face: string; matched: boolean };
 const faces = ["🚀", "🧠", "⚡", "🎮", "🛰️", "💎", "🛡️", "🌌"];
-
-function makeDeck(): Tile[] {
-  return faces.flatMap((face, index) => [
-    { id: index * 2, face, matched: false },
-    { id: index * 2 + 1, face, matched: false },
-  ]);
-}
+const games = [
+  { id: "memory" as const, name: "Memory Matrix", genre: "Memory", description: "Match eight pairs using as few moves as possible.", icon: Brain, color: "from-cyan-500/25 to-blue-600/10", accent: "text-cyan-300", border: "hover:border-cyan-400/50", number: "01" },
+  { id: "reaction" as const, name: "Reaction Rush", genre: "Reflex", description: "Wait for green, then hit the button as fast as you can.", icon: Zap, color: "from-fuchsia-500/25 to-violet-600/10", accent: "text-fuchsia-300", border: "hover:border-fuchsia-400/50", number: "02" },
+  { id: "number" as const, name: "Number Hunt", genre: "Logic", description: "Crack the secret number in as few guesses as possible.", icon: Hash, color: "from-amber-500/25 to-orange-600/10", accent: "text-amber-300", border: "hover:border-amber-400/50", number: "03" },
+  { id: "tictactoe" as const, name: "Neon Tic-Tac-Toe", genre: "Strategy", description: "Challenge the computer in a classic strategy duel.", icon: Grid3X3, color: "from-emerald-500/25 to-teal-600/10", accent: "text-emerald-300", border: "hover:border-emerald-400/50", number: "04" },
+];
 
 function shuffle<T,>(items: T[]): T[] {
   const next = [...items];
-  for (let i = next.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [next[i], next[j]] = [next[j], next[i]];
-  }
+  for (let i = next.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [next[i], next[j]] = [next[j], next[i]]; }
   return next;
+}
+function makeDeck(): Tile[] {
+  return shuffle(faces.flatMap((face, index) => [{ id: index * 2, face, matched: false }, { id: index * 2 + 1, face, matched: false }]));
 }
 
 export function ArcadeGame() {
+  const [active, setActive] = useState<GameId | null>(null);
   const [tiles, setTiles] = useState<Tile[]>(makeDeck);
   const [selected, setSelected] = useState<number[]>([]);
   const [moves, setMoves] = useState(0);
   const [seconds, setSeconds] = useState(0);
-  const [status, setStatus] = useState<"ready" | "playing" | "won">("ready");
-  const [best, setBest] = useState<number | null>(null);
+  const [memoryStatus, setMemoryStatus] = useState<"ready" | "playing" | "won">("ready");
+  const [reactionStatus, setReactionStatus] = useState<"idle" | "waiting" | "go" | "done" | "early">("idle");
+  const [reactionStart, setReactionStart] = useState(0);
+  const [reactionTime, setReactionTime] = useState<number | null>(null);
+  const [target, setTarget] = useState(() => Math.floor(Math.random() * 100) + 1);
+  const [guess, setGuess] = useState("");
+  const [guesses, setGuesses] = useState<number[]>([]);
+  const [board, setBoard] = useState<( "X" | "O" | null)[]>(Array(9).fill(null));
+  const [turn, setTurn] = useState<"X" | "O">("X");
+  const [tttStatus, setTttStatus] = useState<"playing" | "won" | "draw">("playing");
 
   const pairs = useMemo(() => tiles.filter((tile) => tile.matched).length / 2, [tiles]);
+  const timeLabel = `${Math.floor(seconds / 60).toString().padStart(2, "0")}:${(seconds % 60).toString().padStart(2, "0")}`;
 
   useEffect(() => {
-    if (status !== "playing") return;
+    if (memoryStatus !== "playing" || active !== "memory") return;
     const timer = window.setInterval(() => setSeconds((value) => value + 1), 1000);
     return () => window.clearInterval(timer);
-  }, [status]);
+  }, [memoryStatus, active]);
 
   useEffect(() => {
     if (selected.length !== 2) return;
@@ -47,106 +57,81 @@ export function ArcadeGame() {
   }, [selected, tiles]);
 
   useEffect(() => {
-    if (status === "playing" && pairs === faces.length) {
-      setStatus("won");
-      setBest((current) => current === null ? moves : Math.min(current, moves));
-    }
-  }, [moves, pairs, status]);
+    if (memoryStatus === "playing" && pairs === faces.length) setMemoryStatus("won");
+  }, [pairs, memoryStatus]);
 
-  const start = () => {
-    setTiles(shuffle(makeDeck()));
-    setSelected([]);
-    setMoves(0);
-    setSeconds(0);
-    setStatus("playing");
+  useEffect(() => {
+    if (turn !== "O" || tttStatus !== "playing") return;
+    const timer = window.setTimeout(() => {
+      const empty = board.map((v, i) => v === null ? i : -1).filter((i) => i >= 0);
+      if (!empty.length) return;
+      const choice = empty[Math.floor(Math.random() * empty.length)];
+      const next = [...board]; next[choice] = "O"; setBoard(next); finishTicTacToe(next); setTurn("X");
+    }, 450);
+    return () => window.clearTimeout(timer);
+  }, [turn, board, tttStatus]);
+
+  const finishTicTacToe = (next: ( "X" | "O" | null)[]) => {
+    const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    const winner = lines.map(([a,b,c]) => next[a] && next[a] === next[b] && next[a] === next[c] ? next[a] : null).find(Boolean);
+    if (winner) setTttStatus("won"); else if (next.every(Boolean)) setTttStatus("draw");
   };
 
+  const startMemory = () => { setTiles(makeDeck()); setSelected([]); setMoves(0); setSeconds(0); setMemoryStatus("playing"); };
   const flip = (index: number) => {
-    if (status !== "playing" || selected.length === 2 || tiles[index].matched || selected.includes(index)) return;
-    const nextSelected = [...selected, index];
-    setSelected(nextSelected);
+    if (memoryStatus !== "playing" || selected.length === 2 || tiles[index].matched || selected.includes(index)) return;
+    const nextSelected = [...selected, index]; setSelected(nextSelected);
     if (nextSelected.length === 2) {
-      setMoves((value) => value + 1);
-      const [first, second] = nextSelected;
-      if (tiles[first].face === tiles[second].face) {
-        setTiles((current) => current.map((tile, tileIndex) =>
-          tileIndex === first || tileIndex === second ? { ...tile, matched: true } : tile
-        ));
-        setSelected([]);
-      }
+      setMoves((v) => v + 1);
+      const [a,b] = nextSelected;
+      if (tiles[a].face === tiles[b].face) { setTiles((current) => current.map((tile, i) => i === a || i === b ? { ...tile, matched: true } : tile)); setSelected([]); }
     }
   };
 
-  const timeLabel = `${Math.floor(seconds / 60).toString().padStart(2, "0")}:${(seconds % 60).toString().padStart(2, "0")}`;
+  const startReaction = () => {
+    setReactionStatus("waiting"); setReactionTime(null);
+    window.setTimeout(() => { setReactionStart(performance.now()); setReactionStatus((s) => s === "waiting" ? "go" : s); }, 1300 + Math.random() * 2600);
+  };
+  const resetNumber = () => { setTarget(Math.floor(Math.random() * 100) + 1); setGuess(""); setGuesses([]); };
+  const submitGuess = (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); const n = Number(guess); if (!Number.isInteger(n) || n < 1 || n > 100 || guesses.includes(n)) return; setGuesses((v) => [...v,n]); setGuess(""); };
+  const resetTtt = () => { setBoard(Array(9).fill(null)); setTurn("X"); setTttStatus("playing"); };
+  const playCell = (i: number) => { if (board[i] || turn !== "X" || tttStatus !== "playing") return; const next=[...board]; next[i]="X"; setBoard(next); finishTicTacToe(next); setTurn("O"); };
+  const back = () => { setActive(null); setReactionStatus("idle"); };
+
+  if (!active) return (
+    <section className="space-y-5">
+      <div className="flex items-center justify-between gap-3"><div><p className="text-xs font-mono uppercase tracking-[.18em] text-[var(--primary)]">SELECT YOUR CHALLENGE</p><h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">The arcade lineup</h2></div><span className="rounded-full border border-[var(--primary)]/30 bg-[var(--primary)]/10 px-3 py-1.5 text-xs text-[var(--primary)]">04 games · Free</span></div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {games.map((game) => { const Icon = game.icon; return <button key={game.id} type="button" onClick={() => setActive(game.id)} className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${game.color} p-5 text-left transition duration-300 hover:-translate-y-1 ${game.border}`}>
+          <div className="flex items-start justify-between"><span className={`grid h-12 w-12 place-items-center rounded-xl border border-white/10 bg-black/20 ${game.accent}`}><Icon className="h-6 w-6"/></span><span className="font-mono text-xs text-white/40">{game.number} / 04</span></div>
+          <p className={`mt-5 text-[10px] font-mono uppercase tracking-[.2em] ${game.accent}`}>{game.genre}</p><h3 className="mt-1 text-xl font-bold text-white">{game.name}</h3><p className="mt-2 max-w-sm text-sm leading-6 text-zinc-300">{game.description}</p>
+          <span className={`mt-5 inline-flex items-center gap-2 text-xs font-semibold ${game.accent}`}>Play game <span aria-hidden="true">↗</span></span>
+        </button>; })}
+      </div>
+      <p className="text-center text-[11px] text-zinc-500">No account. No downloads. Your next high score is one click away.</p>
+    </section>
+  );
 
   return (
-    <section className="overflow-hidden rounded-3xl border border-white/[0.1] bg-[#0c121b] shadow-[0_30px_100px_-45px_rgba(0,0,0,.9)]">
-      <div className="relative border-b border-white/[0.08] bg-[radial-gradient(ellipse_at_top_right,rgba(25,211,181,.16),transparent_55%)] px-5 py-7 sm:px-8 sm:py-9">
-        <div className="absolute right-6 top-6 hidden h-20 w-20 items-center justify-center rounded-3xl border border-[var(--primary)]/20 bg-[var(--primary)]/5 text-[var(--primary)] sm:flex">
-          <Brain className="h-10 w-10" />
-        </div>
-        <div className="mb-3 flex items-center gap-2 text-[10px] font-mono uppercase tracking-[.2em] text-[var(--primary)]">
-          <Sparkles className="h-4 w-4" /> IRNCYBER ARCADE / 001
-        </div>
-        <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Memory Matrix</h2>
-        <p className="mt-2 max-w-xl text-sm leading-6 text-zinc-400">Find all eight matching pairs. Flip two tiles per move, remember what you see, and finish in as few moves as possible.</p>
+    <section className="overflow-hidden rounded-3xl border border-white/10 bg-[#0c121b]/95 shadow-[0_30px_100px_-45px_rgba(0,0,0,.9)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-[var(--primary)]/15 via-violet-500/10 to-fuchsia-500/10 px-5 py-5 sm:px-7">
+        <div className="flex items-center gap-3"><button type="button" onClick={back} className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-black/20 text-white hover:border-[var(--primary)]" aria-label="Back to games"><ArrowLeft className="h-4 w-4"/></button><div><p className="text-[10px] font-mono uppercase tracking-[.18em] text-[var(--primary)]">IRNCYBER ARCADE</p><h2 className="text-xl font-bold text-white">{games.find(g=>g.id===active)?.name}</h2></div></div>
+        <span className="rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-[10px] uppercase tracking-wider text-zinc-300">Browser game · {games.find(g=>g.id===active)?.genre}</span>
       </div>
 
-      <div className="grid gap-6 p-4 sm:grid-cols-[minmax(0,1fr)_220px] sm:p-7">
-        <div>
-          <div className="mb-4 grid grid-cols-3 gap-2">
-            <div className="rounded-xl border border-white/[0.08] bg-[#111a25] p-3">
-              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-500"><Gamepad2 className="h-3.5 w-3.5" /> Moves</div>
-              <p className="mt-1 text-2xl font-semibold tabular-nums text-white">{moves}</p>
-            </div>
-            <div className="rounded-xl border border-white/[0.08] bg-[#111a25] p-3">
-              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-500"><Clock3 className="h-3.5 w-3.5" /> Time</div>
-              <p className="mt-1 text-2xl font-semibold tabular-nums text-white">{timeLabel}</p>
-            </div>
-            <div className="rounded-xl border border-white/[0.08] bg-[#111a25] p-3">
-              <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-500"><Trophy className="h-3.5 w-3.5" /> Pairs</div>
-              <p className="mt-1 text-2xl font-semibold tabular-nums text-white">{pairs}<span className="text-sm text-zinc-500">/8</span></p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-4 gap-2.5 sm:gap-3" aria-label="Memory game board">
-            {tiles.map((tile, index) => {
-              const revealed = tile.matched || selected.includes(index) || status === "ready";
-              return (
-                <button
-                  key={tile.id}
-                  type="button"
-                  onClick={() => flip(index)}
-                  disabled={status !== "playing" || tile.matched || selected.includes(index) || selected.length === 2}
-                  aria-label={revealed ? `Tile ${index + 1}: ${tile.face}` : `Reveal tile ${index + 1}`}
-                  className={`group aspect-square rounded-xl border text-2xl transition-all duration-200 sm:rounded-2xl sm:text-3xl ${tile.matched ? "border-[var(--primary)]/60 bg-[var(--primary)]/15 text-white shadow-[0_0_24px_rgba(25,211,181,.12)]" : revealed ? "border-white/[0.12] bg-[#172433] text-white" : "border-white/[0.08] bg-[#111a25] text-transparent hover:-translate-y-0.5 hover:border-[var(--primary)]/50 hover:bg-[#162334]"}`}
-                >
-                  {revealed ? tile.face : <span className="text-lg text-[var(--primary)]/70 transition-transform group-hover:scale-125">✳</span>}
-                </button>
-              );
-            })}
-          </div>
+      {active === "memory" && <div className="grid gap-6 p-4 sm:grid-cols-[minmax(0,1fr)_210px] sm:p-7">
+        <div><div className="mb-4 grid grid-cols-3 gap-2">{[{label:"Moves",value:moves,Icon:Gamepad2},{label:"Time",value:timeLabel,Icon:Clock3},{label:"Pairs",value:`${pairs}/8`,Icon:Trophy}].map(({label,value,Icon})=><div key={label} className="rounded-xl border border-white/10 bg-white/[.04] p-3"><div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-400"><Icon className="h-3.5 w-3.5"/>{label}</div><p className="mt-1 text-2xl font-semibold tabular-nums text-white">{value}</p></div>)}</div>
+          <div className="grid grid-cols-4 gap-2.5 sm:gap-3" aria-label="Memory game board">{tiles.map((tile,index)=>{const revealed=tile.matched||selected.includes(index)||memoryStatus==="ready";return <button key={tile.id} type="button" onClick={()=>flip(index)} disabled={memoryStatus!=="playing"||tile.matched||selected.includes(index)||selected.length===2} aria-label={revealed?`Tile ${index+1}: ${tile.face}`:`Reveal tile ${index+1}`} className={`aspect-square rounded-xl border text-2xl transition-all sm:rounded-2xl sm:text-3xl ${tile.matched?"border-cyan-400/60 bg-cyan-400/15 text-white":revealed?"border-white/15 bg-slate-700/70 text-white":"border-white/10 bg-gradient-to-br from-indigo-500/20 to-cyan-500/10 text-cyan-300 hover:-translate-y-0.5 hover:border-cyan-300/60"}`}>{revealed?tile.face:"✳"}</button>;})}</div>
         </div>
+        <aside className="flex flex-col gap-3"><div className="rounded-2xl border border-white/10 bg-white/[.04] p-4"><p className="text-[10px] font-mono uppercase tracking-wider text-zinc-400">Mission status</p><p className="mt-2 text-sm font-semibold text-white">{memoryStatus==="won"?"Matrix cleared!":memoryStatus==="playing"?"System online":"Ready when you are"}</p><p className="mt-1 text-xs leading-5 text-zinc-400">{memoryStatus==="won"?`Completed in ${moves} moves and ${timeLabel}.`:"Match every pair to complete the challenge."}</p><button type="button" onClick={startMemory} className="mt-4 w-full rounded-xl bg-cyan-400 px-4 py-3 text-xs font-bold text-slate-950 hover:brightness-110">{memoryStatus==="ready"?"Start game":memoryStatus==="won"?"Play again":"Restart"}</button></div><div className="rounded-2xl border border-white/10 bg-white/[.04] p-4"><p className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-zinc-400"><Trophy className="h-3.5 w-3.5 text-amber-300"/>Pairs matched</p><p className="mt-2 text-3xl font-semibold text-white">{pairs}<span className="text-base text-zinc-500"> / 8</span></p></div></aside>
+        {memoryStatus==="won"&&<p className="sm:col-span-2 rounded-xl bg-cyan-400/10 p-3 text-center text-sm font-semibold text-cyan-300">Achievement unlocked · Memory Master</p>}
+      </div>}
 
-        <aside className="flex flex-col gap-3">
-          <div className="rounded-2xl border border-white/[0.08] bg-[#111a25] p-4">
-            <div className="text-[10px] font-mono uppercase tracking-[.18em] text-zinc-500">Mission status</div>
-            <p className="mt-2 text-sm font-semibold text-white">{status === "won" ? "Matrix cleared!" : status === "playing" ? "System online" : "Ready when you are"}</p>
-            <p className="mt-1 text-xs leading-5 text-zinc-400">{status === "won" ? `Completed in ${moves} moves and ${timeLabel}.` : status === "playing" ? "Match every pair to complete the challenge." : "Press start to shuffle the board and begin."}</p>
-            <button type="button" onClick={start} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-3 text-xs font-bold text-[#041310] transition-transform hover:-translate-y-0.5 hover:brightness-110">
-              {status === "ready" ? <Gamepad2 className="h-4 w-4" /> : <RotateCcw className="h-4 w-4" />}
-              {status === "ready" ? "Start game" : status === "won" ? "Play again" : "Restart"}
-            </button>
-          </div>
-          <div className="rounded-2xl border border-white/[0.08] bg-[#111a25] p-4">
-            <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[.18em] text-zinc-500"><Trophy className="h-3.5 w-3.5 text-[var(--primary)]" /> Personal best</div>
-            <p className="mt-2 text-3xl font-semibold tabular-nums text-white">{best ?? "—"}</p>
-            <p className="mt-1 text-xs text-zinc-500">Fewest moves this session</p>
-          </div>
-          <p className="px-1 text-[11px] leading-5 text-zinc-500">Tip: Look for patterns and remember the location of each symbol. The board reshuffles every time you restart.</p>
-        </aside>
-      </div>
-      {status === "won" && <div className="border-t border-[var(--primary)]/20 bg-[var(--primary)]/10 px-5 py-3 text-center text-sm font-semibold text-[var(--primary)]">Achievement unlocked · Memory Master</div>}
+      {active === "reaction" && <div className="p-5 text-center sm:p-10"><p className="text-sm text-zinc-400">Test your reflexes. Wait for the panel to turn green.</p><button type="button" onClick={()=>{if(reactionStatus==="go"){setReactionTime(Math.round(performance.now()-reactionStart));setReactionStatus("done");}else if(reactionStatus==="waiting"){setReactionStatus("early");}}} className={`mt-6 flex min-h-64 w-full flex-col items-center justify-center rounded-2xl border text-white transition-colors ${reactionStatus==="go"?"border-emerald-300 bg-emerald-500 text-emerald-950":reactionStatus==="waiting"?"border-amber-300 bg-amber-500 text-amber-950":reactionStatus==="early"?"border-rose-400 bg-rose-500/20":"border-white/10 bg-gradient-to-br from-fuchsia-500/20 to-violet-600/20"}`}><Zap className="mb-3 h-10 w-10"/><span className="text-2xl font-bold">{reactionStatus==="go"?"CLICK NOW!":reactionStatus==="waiting"?"Wait for green…":reactionStatus==="early"?"Too early!":reactionStatus==="done"?`${reactionTime} ms`:"Ready?"}</span><span className="mt-2 text-xs opacity-80">{reactionStatus==="go"?"Tap as fast as possible":reactionStatus==="waiting"?"Don't click yet":reactionStatus==="early"?"Restart and wait for the signal":reactionStatus==="done"?"Your reaction time":"Press start below"}</span></button><button type="button" onClick={startReaction} className="mt-5 rounded-xl bg-fuchsia-400 px-6 py-3 text-sm font-bold text-slate-950 hover:brightness-110"><Timer className="mr-2 inline h-4 w-4"/>Start test</button></div>}
+
+      {active === "number" && <div className="mx-auto max-w-xl p-5 text-center sm:p-10"><div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-amber-400/30 to-orange-500/10 text-amber-300"><Hash className="h-8 w-8"/></div><h3 className="mt-4 text-2xl font-bold text-white">Guess the secret number</h3><p className="mt-2 text-sm text-zinc-400">I picked a number from 1 to 100. Can you find it?</p><form onSubmit={submitGuess} className="mt-6 flex gap-2"><input type="number" min="1" max="100" value={guess} onChange={e=>setGuess(e.target.value)} placeholder="Your guess" disabled={guesses.includes(target)} className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none focus:border-amber-400"/><button className="rounded-xl bg-amber-400 px-5 py-3 text-sm font-bold text-slate-950 disabled:opacity-40" disabled={!guess||guesses.includes(target)}>Guess</button></form><div className="mt-5 min-h-12 rounded-xl border border-white/10 bg-white/[.04] p-3 text-sm text-zinc-300">{guesses.includes(target)?"🎉 Correct! You found it!":guesses.length?Number(guess)===target?"Correct!":Number(guess)>target?"Too high — go lower.":"Too low — go higher.":"Your hints will appear here."}</div><p className="mt-3 text-xs text-zinc-500">Attempts: {guesses.length}</p><div className="mt-4 flex flex-wrap justify-center gap-2">{guesses.map(n=><span key={n} className={`rounded-lg px-3 py-1.5 text-xs ${n===target?"bg-emerald-400/15 text-emerald-300":"bg-white/5 text-zinc-400"}`}>{n}</span>)}</div><button type="button" onClick={resetNumber} className="mt-6 rounded-xl border border-amber-400/40 px-5 py-2.5 text-xs font-semibold text-amber-300 hover:bg-amber-400/10"><RotateCcw className="mr-2 inline h-3.5 w-3.5"/>New number</button></div>}
+
+      {active === "tictactoe" && <div className="mx-auto max-w-md p-5 text-center sm:p-9"><p className="text-sm text-zinc-400">You are <strong className="text-cyan-300">X</strong>. The computer is <strong className="text-fuchsia-300">O</strong>.</p><div className="mt-5 grid grid-cols-3 gap-2">{board.map((cell,i)=><button key={i} type="button" onClick={()=>playCell(i)} disabled={!!cell||turn!=="X"||tttStatus!=="playing"} className="aspect-square rounded-xl border border-white/10 bg-gradient-to-br from-violet-500/15 to-cyan-500/10 text-4xl font-bold text-white transition hover:border-[var(--primary)] disabled:cursor-default">{cell==="X"?<span className="text-cyan-300">X</span>:cell==="O"?<span className="text-fuchsia-300">O</span>:""}</button>)}</div><p className="mt-4 text-sm font-semibold text-white">{tttStatus==="won"?(turn==="O"?"You win!":"Computer wins!"):tttStatus==="draw"?"It's a draw!":turn==="X"?"Your turn":"Computer thinking…"}</p><button type="button" onClick={resetTtt} className="mt-5 rounded-xl bg-violet-400 px-5 py-2.5 text-xs font-bold text-slate-950"><RotateCcw className="mr-2 inline h-3.5 w-3.5"/>Play again</button></div>}
     </section>
   );
 }
