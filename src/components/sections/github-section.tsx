@@ -137,36 +137,21 @@ export function GitHubSection() {
         ))}
       </div>
 
-      <article className="grid grid-cols-1 md:grid-cols-[1fr_auto] items-center gap-4 p-5 rounded-2xl bg-[#0e1218] border border-white/[0.08] mb-6">
-        <div>
-          <span className="text-[10px] font-mono text-[var(--primary)] uppercase tracking-wider">
-            Featured Repository
-          </span>
-          <h3 className="text-base font-bold text-white mt-1">Rust Weather App</h3>
-          <a
-            href="https://github.com/IRNCyber/Rust-Weather--App"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 mt-2 text-xs text-[var(--primary)] hover:underline"
-          >
-            View repository <ArrowUpRight className="w-3.5 h-3.5" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-6" aria-label="Featured repositories">
+        {[
+          { name: "IROS", description: "A BIOS-bootable 32-bit x86 kernel written in C.", language: "C", href: "https://github.com/IRNCyber/IROS" },
+          { name: "Tactages Toolkit", description: "Python toolkit for network and application security workflows.", language: "Python", href: "https://github.com/IRNCyber/tactages" },
+          { name: "Go Port Scanner", description: "TCP/UDP port scanner with a browser-based interface.", language: "Go", href: "https://github.com/IRNCyber/Port-scanner" },
+          { name: "Atomic Structure Visualization", description: "Interactive 3D atomic models and element information.", language: "TypeScript", href: "https://github.com/IRNCyber/Interactive-Atomic-Structure-Visualization" },
+        ].map((repo) => (
+          <a key={repo.name} href={repo.href} target="_blank" rel="noopener noreferrer" className="group rounded-2xl bg-[#0e1218] border border-white/[0.08] hover:border-[var(--primary)]/50 p-4 transition-all">
+            <span className="text-[10px] font-mono text-[var(--primary)] uppercase tracking-wider">Featured repository</span>
+            <h3 className="text-sm font-bold text-white mt-2 group-hover:text-[var(--primary)] transition-colors">{repo.name}</h3>
+            <p className="text-xs text-zinc-400 mt-2 min-h-10">{repo.description}</p>
+            <span className="inline-flex items-center gap-1.5 mt-3 text-[10px] font-mono text-zinc-300">{repo.language}<ArrowUpRight className="w-3 h-3" /></span>
           </a>
-        </div>
-        <a
-          href="https://github.com/IRNCyber/Rust-Weather--App/graphs/contributors"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="View Rust Weather App contributors on GitHub"
-          className="block"
-        >
-          <img
-            src="https://contrib.rocks/image?repo=IRNCyber/Rust-Weather--App&columns=24"
-            alt="Contributors to IRNCyber/Rust-Weather--App"
-            loading="lazy"
-            className="max-w-full h-auto"
-          />
-        </a>
-      </article>
+        ))}
+      </div>
 
       {/* Contribution Activity Graph */}
       <div className="p-5 sm:p-6 rounded-2xl bg-[#0e1218] border border-white/[0.08] hover:border-[var(--primary)]/40 transition-all duration-300 mb-6 overflow-hidden">
