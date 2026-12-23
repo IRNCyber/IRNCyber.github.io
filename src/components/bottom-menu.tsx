@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Grip } from "lucide-react";
+import { Grip, ArrowUp } from "lucide-react";
 
 const links = [
   { href: "/", label: "Home" }, { href: "/about/", label: "About" },
@@ -35,5 +35,6 @@ export function BottomMenu() {
       <button className="bottom-menu-grip" type="button" aria-label="Move navigation menu" title="Drag to move menu" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}><Grip size={14} /></button>
       {links.map((link) => <Link key={link.href} href={link.href} className="bottom-menu-link">{link.label}</Link>)}
     </div>
+    <a href="#top" aria-label="Back to top" title="Back to top" className="back-to-top"><ArrowUp size={17}/></a>
   </nav>;
 }

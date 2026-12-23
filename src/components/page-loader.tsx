@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 export function PageLoader() {
   const [visible, setVisible] = useState(true);
   useEffect(() => {
-    const timer = window.setTimeout(() => setVisible(false), 850);
+    const timer = window.setTimeout(() => setVisible(false), 250);
     return () => window.clearTimeout(timer);
   }, []);
 
