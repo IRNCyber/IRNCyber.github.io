@@ -38,7 +38,7 @@ export function ProfileCard() {
           {/* Avatar with rounded square & theme background/glow */}
           <div className="relative flex-shrink-0">
             <div
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-1 border transition-all duration-300 overflow-hidden"
+              className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl p-1 border transition-all duration-300 overflow-hidden"
               style={{
                 borderColor: "rgba(var(--primary-rgb, 25, 211, 181), 0.5)",
                 boxShadow: "0 0 20px -3px rgba(var(--primary-rgb, 25, 211, 181), 0.3)",
@@ -47,11 +47,11 @@ export function ProfileCard() {
             >
               <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#141922]">
                 <Image
-                  src="/dp.jpg"
+                  src="/dp.png"
                   alt="Rohan Naagar"
                   fill
                   className="object-cover object-center"
-                  sizes="(max-width: 768px) 64px, 80px"
+                  sizes="(max-width: 768px) 112px, 128px"
                   priority
                 />
               </div>
@@ -59,7 +59,7 @@ export function ProfileCard() {
           </div>
 
           {/* Status + Resume row */}
-          <div className="flex-1 flex flex-col justify-between min-h-[64px] sm:min-h-[80px]">
+          <div className="flex-1 flex flex-col justify-between min-h-[112px] sm:min-h-[128px]">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               {/* Green pulsing dot status */}
               <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
