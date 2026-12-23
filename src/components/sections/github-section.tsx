@@ -137,12 +137,14 @@ export function GitHubSection() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-6" aria-label="Featured repositories">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 mb-6" aria-label="Featured repositories">
         {[
-          { name: "IROS", description: "A BIOS-bootable 32-bit x86 kernel written in C.", language: "C", href: "https://github.com/IRNCyber/IROS" },
-          { name: "Tactages Toolkit", description: "Python toolkit for network and application security workflows.", language: "Python", href: "https://github.com/IRNCyber/tactages" },
-          { name: "Go Port Scanner", description: "TCP/UDP port scanner with a browser-based interface.", language: "Go", href: "https://github.com/IRNCyber/Port-scanner" },
-          { name: "Atomic Structure Visualization", description: "Interactive 3D atomic models and element information.", language: "TypeScript", href: "https://github.com/IRNCyber/Interactive-Atomic-Structure-Visualization" },
+          { name: "AIVD", description: "Feature-based AI-generated image and video detection using OpenCV, FFT signals and PyTorch.", language: "Python", href: "https://github.com/IRNCyber/AIVD" },
+          { name: "IRNCHAT", description: "Local-range encrypted chat over Wi-Fi/LAN with discovery and Bluetooth transport support.", language: "Python · Cryptography", href: "https://github.com/IRNCyber/IRNCHAT" },
+          { name: "IROS", description: "A BIOS-bootable 32-bit x86 kernel prototype written in freestanding C.", language: "C · x86 Assembly", href: "https://github.com/IRNCyber/IROS" },
+          { name: "HuddleUp", description: "An Android campus learning and collaboration app for students and teachers.", language: "Android · Firebase", href: "https://github.com/IRNCyber/HuddleUp" },
+          { name: "MCCA", description: "A hybrid desktop chat client with a C core, React UI and Supabase backend.", language: "C · TypeScript", href: "https://github.com/IRNCyber/MCCA" },
+          { name: "Go Port Scanner", description: "Configurable TCP/UDP port scanning with a browser-based interface.", language: "Go", href: "https://github.com/IRNCyber/Port-scanner" },
         ].map((repo) => (
           <a key={repo.name} href={repo.href} target="_blank" rel="noopener noreferrer" className="group rounded-2xl bg-[#0e1218] border border-white/[0.08] hover:border-[var(--primary)]/50 p-4 transition-all">
             <span className="text-[10px] font-mono text-[var(--primary)] uppercase tracking-wider">Featured repository</span>
