@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main id="top" className="relative min-h-screen">
+    <main id="top" className="site-shell relative min-h-screen">
       <SiteHeader />
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         <p className="mb-4 flex items-center gap-2 text-xs font-mono uppercase tracking-[.2em] text-[var(--primary)]"><MessageCircle className="h-4 w-4" /> 04 / Let's connect</p>

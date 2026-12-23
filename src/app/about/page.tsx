@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main id="top" className="relative min-h-screen">
+    <main id="top" className="site-shell relative min-h-screen">
       <SiteHeader />
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
         <p className="mb-4 text-xs font-mono uppercase tracking-[.2em] text-[var(--primary)]">01 / About me</p>
