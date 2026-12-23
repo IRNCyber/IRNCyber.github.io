@@ -7,12 +7,12 @@ import Image from "next/image";
 import { certifications, type Certification } from "@/data/certifications";
 
 const featuredTitles = [
-  "Tata - GenAI Powered Data Analytics Job Simulation",
+  "Certificate of Participation: Homingo Hackathon",
+  "AWS Cloud Practitioner",
+  "AI Data Science & Predictive Analytics Internship",
+  "Generative AI Essentials: Using LLMs to Work with Data",
   "Software Engineer",
-  "Introduction to Cybersecurity",
-  "Cloud Security Analyst",
-  "Network Security Engineer",
-  "Fundamentals of Artificial Intelligence",
+  "Tata - GenAI Powered Data Analytics Job Simulation",
 ];
 
 export function CertificationsSection() {
