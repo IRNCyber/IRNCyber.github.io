@@ -98,7 +98,9 @@ export function TimelineSection() {
             {/* University */}
             <div className="p-5 rounded-2xl bg-[#0e1218] border border-white/[0.08] hover:border-[var(--primary)]/40 transition-all duration-300">
               <div className="flex items-start justify-between gap-2 mb-1">
-                <div>
+                <div className="flex items-start gap-3">
+                  <img src="/svsu.png" alt="SVSU logo" className="h-10 w-10 shrink-0 rounded-lg bg-white p-1 object-contain" />
+                  <div>
                   <h4 className="text-sm font-bold text-white tracking-tight flex items-center gap-1.5">
                     B.Tech, Cyber Security
                     <a
@@ -114,6 +116,7 @@ export function TimelineSection() {
                   <p className="text-xs text-zinc-400">
                     Shri Vishwakarma Skill University (SVSU)
                   </p>
+                  </div>
                 </div>
                 <div className="text-right flex-shrink-0">
                   <span className="text-xs font-mono text-zinc-400">Aug 2026 — Jun 2031</span>
@@ -128,9 +131,12 @@ export function TimelineSection() {
             {/* Schooling */}
             <div className="p-4 rounded-2xl bg-[#0e1218] border border-white/[0.08] hover:border-[var(--primary)]/40 transition-all duration-300">
               <div className="flex items-start justify-between gap-2">
-                <div>
+                <div className="flex items-center gap-3">
+                  <img src="/tbcs.png" alt="Torch Bearer Convent School logo" className="h-10 w-10 shrink-0 rounded-lg bg-white p-1 object-contain" />
+                  <div>
                   <h4 className="text-xs font-bold text-white">Torch Bearer Convent School</h4>
                   <p className="text-[11px] text-zinc-400">Higher Secondary, PCM · Secondary (89.2%)</p>
+                  </div>
                 </div>
                 <span className="text-[11px] font-mono text-zinc-400">Faridabad, India</span>
               </div>
