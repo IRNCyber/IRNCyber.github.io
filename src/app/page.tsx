@@ -1,94 +1,25 @@
 import type { Metadata } from "next";
-import { FolderGit2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowDownRight, ArrowUpRight, Github, Shield, Code2 } from "lucide-react";
 import { projects } from "@/data/projects";
-import { BentoDashboard } from "@/components/bento/bento-dashboard";
-import { SvsuTeamsSection } from "@/components/sections/svsu-teams-section";
-import { CertificationsSection } from "@/components/sections/certifications-section";
-import { TimelineSection } from "@/components/sections/timeline-section";
-import { GitHubSection } from "@/components/sections/github-section";
-import { ContactSection } from "@/components/sections/contact-section";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { AmbientBackground, FlashCards, ProjectExplorer, ScrollProgress } from "@/components/portfolio-interactions";
-import { SecurityTerminalCard } from "@/components/bento/security-terminal-card";
+import { SiteFooter } from "@/components/site-footer";
+import { AmbientBackground, ScrollProgress } from "@/components/portfolio-interactions";
 
 export const metadata: Metadata = {
   title: "Rohan Naagar | Cybersecurity Student & Web Developer",
-  description:
-    "Rohan Naagar is a cybersecurity student and freelance web designer/developer in Gurugram, India, building responsive web experiences and learning security through responsible practice.",
+  description: "Cybersecurity student and freelance web developer building thoughtful web experiences and security prototypes.",
   alternates: { canonical: "/" },
 };
 
 export default function Page() {
-  return (
-    <>
-      <ScrollProgress />
-      <AmbientBackground />
-
-      <div id="top" className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-        <SiteHeader />
-
-        <main className="py-6">
-          {/* Bento Dashboard Container (matching reference screenshot) */}
-          <div className="home-dashboard">
-            <BentoDashboard />
-          </div>
-
-          {/* Full Case Studies / Project Explorer (anchored by "View Works") */}
-          <section id="projects" className="py-12 sm:py-16 border-t border-white/[0.08]">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <div>
-                <div className="flex items-center gap-1.5 text-xs font-mono text-[var(--primary)] uppercase tracking-widest mb-1.5">
-                  <FolderGit2 className="w-4 h-4 text-[var(--primary)]" />
-                  <span>01 / SELECTED CASE STUDIES</span>
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-sans text-white tracking-tight">
-                  Projects &amp; Live Deployments
-                </h2>
-              </div>
-              <p className="text-xs sm:text-sm text-zinc-400 max-w-sm">
-                Factual case studies of live security platforms, experiments, and technical web initiatives.
-              </p>
-            </div>
-            <ProjectExplorer projects={projects} />
-          </section>
-
-          <section className="py-8 sm:py-12 border-t border-white/[0.08]" aria-label="Interactive portfolio terminal">
-            <div className="mx-auto max-w-3xl"><SecurityTerminalCard /></div>
-          </section>
-
-          <div className="border-t border-white/[0.08]">
-            <FlashCards />
-          </div>
-
-          {/* New Section: SVSU Teams (Homelanders & Techvengers) */}
-          <div className="border-t border-white/[0.08]">
-            <SvsuTeamsSection />
-          </div>
-
-          {/* Below Bento: Certifications Section */}
-          <div className="border-t border-white/[0.08]">
-            <CertificationsSection />
-          </div>
-
-          {/* Below Bento: Experience & Education Timeline */}
-          <div className="border-t border-white/[0.08]">
-            <TimelineSection />
-          </div>
-
-          {/* Below Bento: GitHub Activity & Repositories */}
-          <div className="border-t border-white/[0.08]">
-            <GitHubSection />
-          </div>
-
-          {/* Below Bento: Contact Section */}
-          <div className="border-t border-white/[0.08]">
-            <ContactSection />
-          </div>
-        </main>
-
-        <SiteFooter />
-      </div>
-    </>
-  );
+  const featured = projects.filter((project) => project.featured).slice(0, 3);
+  return <><ScrollProgress /><AmbientBackground /><div id="top" className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"><SiteHeader /><main>
+    <section className="grid min-h-[65vh] items-center gap-10 py-16 md:grid-cols-[1.2fr_.8fr] md:py-24">
+      <div><p className="eyebrow">GURUGRAM, INDIA · OPEN TO COLLABORATION</p><h1 className="mt-5 max-w-3xl text-4xl font-bold leading-tight tracking-tight text-[var(--foreground)] sm:text-6xl">I build for the web and explore how to keep it secure.</h1><p className="mt-6 max-w-xl text-base leading-7 text-[var(--muted-foreground)]">I’m Rohan, a cybersecurity student and freelance web developer. I create responsive interfaces and build security focused prototypes through responsible practice.</p><div className="mt-8 flex flex-wrap gap-3"><Link href="#featured-work" className="button button-primary">View selected work <ArrowDownRight size={16}/></Link><Link href="/contact/" className="button button-secondary">Email me <ArrowUpRight size={15}/></Link></div></div>
+      <div className="grid gap-3 sm:grid-cols-2"><Link href="/projects/" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5"><Code2 className="text-[var(--primary)]"/><strong className="mt-5 block text-[var(--foreground)]">Web development</strong><span className="mt-2 block text-sm text-[var(--muted-foreground)]">Responsive sites and practical interfaces.</span></Link><Link href="/security-lab/" className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:mt-10"><Shield className="text-[var(--primary)]"/><strong className="mt-5 block text-[var(--foreground)]">Security practice</strong><span className="mt-2 block text-sm text-[var(--muted-foreground)]">Experiments, prototypes, and learning.</span></Link></div>
+    </section>
+    <section id="featured-work" className="border-t border-[var(--border)] py-14"><div className="mb-7 flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow">SELECTED PROJECTS</p><h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--foreground)]">A few things I’ve built.</h2></div><Link href="/projects/" className="text-sm font-semibold text-[var(--primary)]">All projects <ArrowUpRight className="inline" size={15}/></Link></div><div className="grid gap-4 md:grid-cols-3">{featured.map((project) => <article key={project.title} className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5"><p className="eyebrow">{project.category}</p><h3 className="mt-3 text-lg font-semibold text-[var(--foreground)]">{project.title}</h3><p className="mt-3 text-sm leading-6 text-[var(--muted-foreground)]">{project.outcome}</p><p className="mt-4 text-xs text-[var(--muted-foreground)]">{project.stack.slice(0, 3).join(" · ")}</p>{project.source && <a className="mt-5 inline-flex items-center gap-2 text-sm text-[var(--primary)]" href={project.source} target="_blank" rel="noreferrer">Source <Github size={15}/></a>}</article>)}</div></section>
+    <section className="grid gap-4 border-t border-[var(--border)] py-12 sm:grid-cols-3">{[["About", "/about/", "Background, experience, and teams"], ["Services", "/services/", "Ways I can help with a web project"], ["Learning", "/certifications/", "Credentials and ongoing study"]].map(([label, href, text]) => <Link key={href} href={href} className="rounded-xl border border-[var(--border)] p-5 hover:border-[var(--primary)]"><span className="font-semibold text-[var(--foreground)]">{label} <ArrowUpRight className="inline" size={14}/></span><span className="mt-2 block text-sm text-[var(--muted-foreground)]">{text}</span></Link>)}</section>
+  </main><SiteFooter /></div></>;
 }
