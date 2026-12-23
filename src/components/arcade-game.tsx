@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { Brain, Clock3, Gamepad2, RotateCcw, Sparkles, Trophy, Zap, Hash, Grid3X3, Timer, ArrowLeft } from "lucide-react";
+import { Brain, Clock3, Gamepad2, RotateCcw, Sparkles, Trophy, Zap, Hash, Grid3X3, Timer, ArrowLeft, Code2, Network, Type, Shield, Keyboard, Puzzle } from "lucide-react";
 
 type GameId = "memory" | "reaction" | "number" | "tictactoe";
 type Tile = { id: number; face: string; matched: boolean };
@@ -22,14 +22,21 @@ function ExtraGames() {
   const [word, setWord] = useState("");
   const [tiles, setTiles] = useState([1,2,3,4,5,6,7,8,0]);
   const [typed, setTyped] = useState("");
-  const extras = ["Code Breaker", "Packet Path", "Tech Wordle", "Tower Defense", "Typing Sprint", "Sliding Puzzle"];
+  const extras = [
+    { name:"Code Breaker", genre:"Logic", icon:Code2, color:"from-sky-400/20 to-blue-500/5", accent:"text-sky-600 dark:text-sky-300" },
+    { name:"Packet Path", genre:"Routing", icon:Network, color:"from-cyan-400/20 to-teal-500/5", accent:"text-teal-600 dark:text-teal-300" },
+    { name:"Tech Wordle", genre:"Word", icon:Type, color:"from-violet-400/20 to-indigo-500/5", accent:"text-violet-600 dark:text-violet-300" },
+    { name:"Tower Defense", genre:"Defense", icon:Shield, color:"from-rose-400/20 to-orange-500/5", accent:"text-rose-600 dark:text-rose-300" },
+    { name:"Typing Sprint", genre:"Speed", icon:Keyboard, color:"from-amber-400/20 to-yellow-500/5", accent:"text-amber-700 dark:text-amber-300" },
+    { name:"Sliding Puzzle", genre:"Puzzle", icon:Puzzle, color:"from-emerald-400/20 to-green-500/5", accent:"text-emerald-700 dark:text-emerald-300" },
+  ];
   const prompts = ["const secure = true;", "git status --short", "npm run build", "function defend() {}"];
   const codeTry = () => { if (guess.length !== 4) return; const exact = [...guess].filter((c,i)=>secret[i]===c).length; setMessage(guess===secret?"Access granted! Code cracked.":`${exact} digits are in the correct position. Try again.`); setGuess(""); };
   const wordTry = () => setMessage(word.toUpperCase()==="LINUX"?"Correct — LINUX!":"Not quite. Hint: a popular open-source operating system.");
   const moveTile = (i:number) => { const empty=tiles.indexOf(0); if (![empty-1,empty+1,empty-3,empty+3].includes(i)) return; const next=[...tiles]; [next[i],next[empty]]=[next[empty],next[i]]; setTiles(next); };
   const pickPath = (n:number) => { const next=[...path,n]; setPath(next); setMessage(next.length===4?(next.join(",")==="0,1,2,3"?"Packet delivered safely!":"Route blocked. Reset and try the top lane."):"Route through nodes 1 → 2 → 3 → 4."); };
-  if (!game) return <section className="mt-10 border-t border-[var(--border)] pt-8"><p className="eyebrow">NEW CHALLENGES</p><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{extras.map((name,i)=><button key={name} onClick={()=>{setGame(name);setMessage("");setPath([]);}} className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-left hover:border-[var(--primary)]"><span className="text-xs font-mono text-[var(--primary)]">0{i+5} / CHALLENGE</span><strong className="mt-2 block text-[var(--foreground)]">{name}</strong><span className="mt-2 block text-xs text-[var(--muted-foreground)]">Play in your browser ↗</span></button>)}</div></section>;
-  return <section className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5"><button onClick={()=>setGame(null)} className="text-sm text-[var(--primary)]">← All games</button><h3 className="mt-3 text-xl font-bold text-[var(--foreground)]">{game}</h3>
+  if (!game) return <section className="mt-10 border-t border-[var(--border)] pt-8"><div className="mb-4 flex items-center justify-between"><p className="eyebrow">MORE CHALLENGES</p><span className="text-xs text-[var(--muted-foreground)]">06 games · Free</span></div><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{extras.map((item,i)=>{const Icon=item.icon;return <button key={item.name} onClick={()=>{setGame(item.name);setMessage("");setPath([]);}} className={`group rounded-2xl border border-[var(--border)] bg-gradient-to-br ${item.color} p-5 text-left transition hover:-translate-y-0.5 hover:border-[var(--primary)]`}><div className="flex items-start justify-between"><span className={`grid h-11 w-11 place-items-center rounded-xl border border-[var(--border)] bg-[var(--card)] ${item.accent}`}><Icon size={21}/></span><span className="font-mono text-xs text-[var(--muted-foreground)]">{String(i+5).padStart(2,"0")} / 10</span></div><span className={`mt-5 block text-[10px] font-mono uppercase tracking-[.18em] ${item.accent}`}>{item.genre}</span><strong className="mt-1 block text-lg text-[var(--foreground)]">{item.name}</strong><span className={`mt-4 block text-xs font-semibold ${item.accent}`}>Start challenge ↗</span></button>;})}</div></section>;
+  return <section className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-7"><button onClick={()=>setGame(null)} className="text-sm text-[var(--primary)]">← All games</button><h3 className="mt-3 text-xl font-bold text-[var(--foreground)]">{game}</h3>
     {game==="Code Breaker"&&<div className="mt-4 flex gap-2"><input aria-label="Four digit code" maxLength={4} value={guess} onChange={e=>setGuess(e.target.value.replace(/\D/g,""))} className="min-w-0 rounded-lg border border-[var(--border)] bg-[var(--muted)] px-3 py-2 text-[var(--foreground)]" placeholder="4 digit code"/><button onClick={codeTry} className="button button-primary">Check</button></div>}
     {game==="Packet Path"&&<div className="mt-4 flex gap-3">{[0,1,2,3].map(n=><button key={n} onClick={()=>pickPath(n)} className="rounded-lg border border-[var(--border)] bg-[var(--muted)] px-4 py-3 text-[var(--foreground)]">Node {n+1}</button>)}<button onClick={()=>{setPath([]);setMessage("");}} className="button button-secondary">Reset</button></div>}
     {game==="Tech Wordle"&&<div className="mt-4 flex gap-2"><input aria-label="Guess the five letter tech word" maxLength={12} value={word} onChange={e=>setWord(e.target.value)} className="min-w-0 rounded-lg border border-[var(--border)] bg-[var(--muted)] px-3 py-2 text-[var(--foreground)]" placeholder="Your guess"/><button onClick={wordTry} className="button button-primary">Guess</button></div>}
