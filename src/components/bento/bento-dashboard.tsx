@@ -39,20 +39,13 @@ export function BentoDashboard() {
   return (
     <section id="bento-dashboard" aria-label="Bento Portfolio Dashboard" className="relative w-full py-4 sm:py-8">
       {/* Outer Glow container with teal accent below */}
-      <div className="relative mx-auto max-w-[1400px]">
-        {/* Soft accent dynamic theme glow below the container */}
-        <div
-          aria-hidden="true"
-          className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-3/4 h-28 blur-[90px] rounded-full pointer-events-none -z-10 transition-colors duration-500"
-          style={{ backgroundColor: "rgba(var(--primary-rgb, 25, 211, 181), 0.18)" }}
-        />
-
-        {/* Large Rounded Container (rounded-3xl, 1px border rgba(255,255,255,0.08)) holding the whole grid */}
+      <div className="relative mx-auto max-w-[1240px]">
+        {/* Unified surface for the dashboard cards */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="show"
-          className="relative rounded-3xl bg-[#0b0e14]/95 p-3 sm:p-5 lg:p-6 border border-white/[0.08] shadow-[0_24px_80px_-24px_rgba(0,0,0,0.85)]"
+          className="relative rounded-2xl bg-[var(--card)] p-2 sm:p-4 lg:p-5 border border-[var(--border)] shadow-sm"
         >
           {/* ========================================================
               DESKTOP LAYOUT (5 Columns, 16px gap, matches reference)

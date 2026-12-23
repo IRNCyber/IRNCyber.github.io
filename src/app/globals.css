@@ -90,6 +90,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 ::selection { color:var(--primary-foreground); background:color-mix(in srgb,var(--primary) 75%,var(--background)); }
 .site-shell { position:relative; z-index:1; max-width:1120px; margin:0 auto; padding:0 30px; }
 .site-header { height:78px; display:flex; align-items:center; gap:32px; border-bottom:1px solid var(--border); }
+.bottom-menu { position:fixed; z-index:70; inset:auto 0 0; padding:0 12px calc(10px + env(safe-area-inset-bottom)); pointer-events:none; }
+.bottom-menu-ribbon { display:flex; width:max-content; max-width:min(100%,680px); margin:0 auto; align-items:center; justify-content:center; gap:4px; overflow-x:auto; padding:7px; border:1px solid var(--border); border-radius:16px; background:color-mix(in srgb,var(--card) 92%,transparent); box-shadow:0 8px 28px rgba(15,23,42,.14); backdrop-filter:blur(18px); pointer-events:auto; scrollbar-width:none; }
+.bottom-menu-ribbon::-webkit-scrollbar { display:none; }
+.bottom-menu-link { flex:none; padding:9px 13px; border-radius:10px; color:var(--muted-foreground); font-size:12px; font-weight:600; transition:color .18s,background-color .18s; }
+.bottom-menu-link:hover,.bottom-menu-link[aria-current="page"] { color:var(--primary); background:color-mix(in srgb,var(--primary) 9%,transparent); }
+body { padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
 .wordmark { display:flex; align-items:center; gap:9px; font-weight:700; font-size:14px; letter-spacing:-.03em; }
 .wordmark-mark { display:grid; place-items:center; width:26px; height:26px; border:1px solid color-mix(in srgb,var(--primary) 60%,var(--border)); border-radius:7px; color:var(--primary); font:600 12px/1 var(--font-mono),monospace; }
 .wordmark-icon { display:block; width:30px; height:30px; object-fit:contain; }
@@ -258,6 +264,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .github-contributors { display:block; flex:1; min-width:0; }
 .github-contributors img { display:block; width:100%; max-width:560px; height:auto; margin-left:auto; }
 @media (max-width:600px) { .github-repo-preview { align-items:flex-start; flex-direction:column; gap:14px; }.github-contributors { width:100%; } }
+
+/* Portfolio UI refinements: calmer surfaces, consistent section rhythm, and
+   less decorative motion on small screens. */
+body::before { opacity: .1; background-size: 88px 88px; }
+.ambient-background { opacity: .16; }
+.ambient-background::before,.ambient-background::after { opacity: .08; filter: blur(110px); animation: none; }
+.home-dashboard .bento-card-frame,
+.home-dashboard article { box-shadow: none; }
+.home-dashboard article:hover { transform: none; }
+.home-dashboard .rounded-3xl { border-radius: 1rem; }
+.home-dashboard + section,
+main > .border-t { border-color: var(--border); }
+main section[id]:not(#bento-dashboard) { scroll-margin-top: 5rem; }
+main h2 { text-wrap: balance; }
+@media (max-width: 767px) {
+  .home-dashboard { margin-inline: -0.25rem; }
+  .home-dashboard #bento-dashboard { padding-block: .5rem 1.25rem; }
+  .home-dashboard #bento-dashboard > div > div { padding: .75rem; border-radius: .9rem; }
+  .home-dashboard #bento-dashboard article { padding: 1rem; }
+  .home-dashboard #bento-dashboard article header { margin-bottom: .75rem; }
+  .home-dashboard #bento-dashboard .group img { max-width: 100%; }
+  .home-dashboard #bento-dashboard article .animate-ping { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-background::before,.ambient-background::after { animation: none; }
+}
+
+/* Keep fixed dark UI surfaces in step with the selected accent palette. */
+[class~="bg-[#0b0e14]/95"],
+[class~="bg-[#0e1218]"],
+[class~="bg-[#10151e]"],
+[class~="bg-[#101720]"],
+[class~="bg-[#0e141d]"],
+[class~="bg-[#0a1018]"],
+[class~="bg-[#090d12]"] { background-color: var(--card); }
+[class~="bg-[#141922]"],
+[class~="bg-[#18202d]"] { background-color: var(--muted); }
 
 /* Bento Marquee & Utility styles */
 @keyframes marquee {

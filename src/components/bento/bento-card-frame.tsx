@@ -49,9 +49,9 @@ export function BentoCardFrame({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-[#0e1218] dark:bg-[#0e1218] p-5",
-        "border border-white/[0.08] transition-all duration-300",
-        "hover:border-[var(--primary)]/50 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-12px_rgba(var(--primary-rgb,25,211,181),0.2)]",
+        "group relative flex flex-col justify-between overflow-hidden rounded-xl bg-[var(--card)] p-4 sm:p-5",
+        "border border-[var(--border)] transition-colors duration-200",
+        "hover:border-[color-mix(in_srgb,var(--primary)_40%,var(--border))]",
         className
       )}
     >

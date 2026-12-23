@@ -29,7 +29,9 @@ export default function Page() {
 
         <main className="py-6">
           {/* Bento Dashboard Container (matching reference screenshot) */}
-          <BentoDashboard />
+          <div className="home-dashboard">
+            <BentoDashboard />
+          </div>
 
           {/* Full Case Studies / Project Explorer (anchored by "View Works") */}
           <section id="projects" className="py-12 sm:py-16 border-t border-white/[0.08]">
