@@ -24,7 +24,7 @@ export const projects: Project[] = [
     role: "Lead security architect & web developer",
     stack: ["Cybersecurity", "React", "TypeScript", "Tailwind CSS"],
     outcome: "Live security platform with verified public research links and security lab tooling.",
-    live: "https://irncyber.github.io",
+    live: "https://rohannaagar.me/",
     source: "https://github.com/IRNCyber",
     featured: true,
   },
